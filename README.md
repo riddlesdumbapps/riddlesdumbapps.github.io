@@ -16,3 +16,5 @@ Pictures of Weigh-In, To-Do, Nutrition Buddy, Pocketbook and Sidekick come from 
 - Licences: Snake and Bricks are GPL (source on GitHub). Sidekick (GPL voices) and Pigeon (AGPL) need their source zips online next to the downloads.
 - Pigeon stops sending about 90 days after its Signal version; the site says so.
 - Never upload signing keys.
+
+The home page phone: markup in `phone()` in `build.py`, what each key does in `static/site.js`, the drawing in `static/site.css`. Its shape follows Sonim's own pictures of the XP3plus 5G; no Sonim logo or picture is used.

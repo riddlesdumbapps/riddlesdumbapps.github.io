@@ -3,15 +3,44 @@ const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelecto
 const L=window.T9LINKS||{},soon={coffee:'Coffee link coming soon',kit:'Download coming soon',pigeon:'Pigeon download coming soon',pigeonSource:'Source coming soon',sidekickSource:'Source coming soon'};
 $$('[data-link]').forEach(a=>{const k=a.dataset.link;if(/^https:\/\//.test(L[k]||''))a.href=L[k];else{a.textContent=soon[k]||'Coming soon';a.classList.add('soon');a.setAttribute('aria-disabled','true')}});
 
-/* The phone at the top: every key shows its app */
+/* The phone at the top: a small working phone. screen is home, all, app or ask */
 const phone=$('#phone');
 if(phone){
-  const scr=$('.glass .scr',phone),nm=$('#nowname'),ln=$('#nowline');let cur=null;
-  const show=k=>{if(k===cur)return;cur&&cur.classList.remove('on');cur=k;k.classList.add('on');scr.src='img/'+k.dataset.shot+'.webp';scr.alt=k.dataset.name+' on a flip phone';nm.textContent=k.dataset.name;ln.textContent=k.dataset.line};
-  $$('.k',phone).forEach(k=>{k.addEventListener('pointerenter',e=>e.pointerType!=='touch'&&show(k));k.addEventListener('focus',()=>show(k));
-    /* On a touch screen the first tap shows the app, the second opens it */
-    let first=false;k.addEventListener('pointerdown',e=>{first=e.pointerType==='touch'&&cur!==k});k.addEventListener('click',e=>{if(first){e.preventDefault();first=false;show(k)}})});
-  addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea')||!phone.offsetParent)return;const k=$$('.k',phone).find(x=>x.dataset.k===e.key);if(k){e.preventDefault();k.focus({preventScroll:true});show(k)}});
+  const apps=JSON.parse($('#papps').textContent),by=k=>apps.findIndex(a=>a.k===k),D=$('#disp'),hm=$('.hm',D),ls=$('.ls',D),scr=$('.scr',D),msg=$('.msg',D),vol=$('.vol',D),bar=$$('.bar3 span',D),tiles=$$('.t',hm),nm=$('#nowname'),ln=$('#nowline'),go=$('#nowgo');
+  let screen='home',tile=4,row=0,app=0,pic=0,from='home',sound=false,level=4,volT,ac;
+  ls.innerHTML=apps.map((a,i)=>`<span class="r" data-app="${i}"><i>${a.k}</i>${a.pics.length?`<img src="img/icon-${a.id}.${a.id==='pigeon'?'svg':'png'}" alt="">`:''}<b>${a.name}</b></span>`).join('');
+  const rows=$$('.r',ls),leave=()=>{location.href=go.getAttribute('href')};
+  const say=(a,b,l,h)=>{nm.textContent=a;ln.textContent=b;go.textContent=l;go.setAttribute('href',h)};
+  const about=i=>{const a=apps[i];say(a.name,a.line,a.id==='install'?'Show me how':'More about '+a.name,a.href)};
+  const draw=()=>{
+    hm.hidden=screen!=='home';ls.hidden=screen!=='all';scr.hidden=screen!=='app';msg.hidden=screen!=='ask';D.dataset.s=screen;
+    const b={home:['Notifs','Open','All Apps'],all:['Home','Open','Back'],app:['‹','About','›'],ask:['Home','Yes','Back']}[screen];bar.forEach((x,i)=>x.textContent=b[i]);
+    if(screen==='home'){tiles.forEach((x,i)=>x.classList.toggle('lit',i===tile));about(tile)}
+    if(screen==='all'){rows.forEach((x,i)=>x.classList.toggle('lit',i===row));const r=rows[row];ls.scrollTop=r.offsetTop-ls.clientHeight/2+r.offsetHeight/2;about(row)}
+    if(screen==='app'){const p=apps[app].pics;scr.src='img/'+p[pic][0]+'.webp';scr.alt=apps[app].name+': '+p[pic][1];about(app);nm.textContent=apps[app].name+(p.length>1?` · ${pic+1} of ${p.length}`:'');ln.textContent=p[pic][1]+'. '+apps[app].line;const n=p[(pic+1)%p.length];new Image().src='img/'+n[0]+'.webp'}
+    if(screen==='ask'){msg.innerHTML='<b>Upgrade this phone?</b><span>It takes a computer and a USB cable. Press OK and we’ll show you how.</span>';about(by('#'))}
+  };
+  const open=(i,p=0)=>{from=screen==='all'?'all':'home';if(!apps[i].pics.length){screen='ask'}else{app=i;pic=p;screen='app'}draw()};
+  const home=()=>{screen='home';draw()},turn=d=>{const n=apps[app].pics.length;pic=(pic+d+n)%n;draw()};
+  const back=()=>{screen==='app'||screen==='ask'?(screen=from,draw()):home()};
+  const ok=()=>screen==='home'?open(tile):screen==='all'?open(row):leave();
+  /* Real phone tones, only after the speaker key is pressed */
+  const F={1:[697,1209],2:[697,1336],3:[697,1477],4:[770,1209],5:[770,1336],6:[770,1477],7:[852,1209],8:[852,1336],9:[852,1477],'*':[941,1209],0:[941,1336],'#':[941,1477]};
+  const tone=k=>{if(!sound||!level)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const g=ac.createGain(),t=ac.currentTime;g.gain.setValueAtTime(level*.012,t);g.gain.exponentialRampToValueAtTime(.0001,t+.13);g.connect(ac.destination);(F[k]||[1000]).forEach(f=>{const o=ac.createOscillator();o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+.14)})}catch(e){}};
+  const note=x=>{vol.textContent=x;vol.hidden=false;clearTimeout(volT);volT=setTimeout(()=>vol.hidden=true,1300)};
+  const act={left:()=>screen==='home'?open(0,1):screen==='app'?turn(-1):home(),mid:ok,ok,right:()=>{if(screen==='home'){screen='all';row=tile;draw()}else screen==='app'?turn(1):back()},back,end:home,
+    call:()=>open(by('#')),ptt:()=>open(by('3')),spk:()=>{sound=!sound;note(sound?'Key sounds on':'Key sounds off')},volup:()=>{level=Math.min(7,level+1);note('Volume '+level+' of 7')},sos:()=>note('No emergency here'),voldn:()=>{level=Math.max(0,level-1);note('Volume '+level+' of 7')},
+    up:()=>move(0,-1),down:()=>move(0,1),lt:()=>move(-1,0),rt:()=>move(1,0)};
+  const move=(x,y)=>{if(screen==='home')tile=(Math.floor(tile/3)+y+3)%3*3+(tile%3+x+3)%3;else if(screen==='all')row=(row+(y||x)+apps.length)%apps.length;else if(screen==='app')return turn(x||y);draw()};
+  const press=k=>{act[k]?act[k]():by(k)===app&&screen==='app'?turn(1):open(by(k));tone(k)};
+  const btn=k=>$$('button',phone).find(b=>b.dataset.act===k),flash=b=>{b.classList.add('dn');setTimeout(()=>b.classList.remove('dn'),140)};
+  /* Keep screen and keys in view together on small screens */
+  const see=()=>{const r=phone.getBoundingClientRect();if(r.height<=innerHeight+4&&(r.top<-4||r.bottom>innerHeight+4))scrollBy({top:(r.top+r.bottom-innerHeight)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+  $$('button',phone).forEach(b=>b.addEventListener('click',e=>{flash(b);if(navigator.vibrate&&e.detail)try{navigator.vibrate(12)}catch(x){}press(b.dataset.act);if(e.detail){phone.focus({preventScroll:true});see()}}));
+  D.addEventListener('click',e=>{const x=e.target.closest('[data-app]'),s=bar.indexOf(e.target);if(s>=0)press(['left','mid','right'][s]);else if(x)open(+x.dataset.app);else if(screen==='app')turn(1);phone.focus({preventScroll:true});see()});
+  const K={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'lt',ArrowRight:'rt',Backspace:'back',Escape:'back',Enter:'ok'};
+  addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea')||!phone.offsetParent)return;const inside=phone.contains(e.target),k=/^[0-9*#]$/.test(e.key)?e.key:inside?K[e.key]:0;if(!k||(k==='ok'&&e.target!==phone))return;e.preventDefault();phone.focus({preventScroll:true});flash(btn(k));press(k)});
+  const tick=()=>{const d=new Date();$('#pclock').textContent=(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0');$('#pdate').textContent=d.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})};tick();setInterval(tick,15000);
 }
 
 /* Launchpad page: the page wears the look */

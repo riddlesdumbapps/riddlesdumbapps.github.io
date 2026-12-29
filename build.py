@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the T9Tools website into docs/ (the real site) and preview/ (one private page).
 Needs Python 3 and Pillow. Words are in content.py, links are in static/config.js."""
-import html,os,re,shutil,sys
+import html,json,os,re,shutil,sys
 from PIL import Image
 from content import APPS
 H=os.path.dirname(os.path.abspath(__file__));os.chdir(H)
@@ -16,16 +16,29 @@ def icon(a,s=56):
     e='svg' if a['id']=='pigeon' else 'png';return f'<img class="ic" src="img/icon-{a["id"]}.{e}" width="{s}" height="{s}" alt="">'
 def lid(n,alt,cls='',lazy=True): return f'<span class="lid {cls}"><i class="ear"></i>{shot(n,alt,"scr",lazy)}</span>'
 def fig(n,cap): return f'<figure>{lid(n,cap)}<figcaption>{E(cap)}</figcaption></figure>'
+LOOKPICS=[('launchpad-aurora','The Modern look'),('launchpad-notes','Notifications'),('launchpad-minimal','The Minimal look'),('launchpad-nostalgic','The Nostalgic look'),('launchpad-oldpc','The Old PC look')]
 def phone():
+    """The phone at the top of the home page. Every key works: static/site.js holds what they do."""
+    data=[dict(k=a['key'],id=a['id'],name=a['name'],line=a['line'],href='{p:%s}'%a['id'],pics=LOOKPICS if a['id']=='launchpad' else a['screens']) for a in APPS]
+    data.append(dict(k='#',id='install',name='Get the starter kit',line='Three steps and a USB cable put the apps on your phone.',href='{p:install}',pics=[]))
+    tiles=''.join(f'<span class="t{" lit" if a["key"]=="5" else ""}" data-app="{i}">{icon(a,56)}<b>{E(a["name"].replace("Nutrition Buddy","Nutrition").replace("Dumb Mining","Mining"))}</b></span>' for i,a in enumerate(APPS[:9]))
+    def key(act,label,inner='',cls=''): return f'<button type="button" class="{cls}" data-act="{act}" aria-label="{E(label)}">{inner}</button>'
+    def svg(d): return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
+    HANG='M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.99.99 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67a.99.99 0 0 1 0 1.41l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.3 11.3 0 0 0-2.67-1.85.99.99 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z'
+    SUB={'1':svg('M18.5 6a5.5 5.5 0 0 0-4.4 8.8H9.9A5.5 5.5 0 1 0 5.5 17h13a5.5 5.5 0 0 0 0-11zm-13 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zm13 0a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z'),'*':svg('M18 9h-1V7A5 5 0 0 0 7 7v2H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1zM9 7a3 3 0 0 1 6 0v2H9z'),'#':svg('M12 3 4 12h4v7h8v-7h4zm0 3 3.6 4H14v7h-4v-7H8.4z')}
     keys=''
     for k in '123456789*0#':
-        a=next((x for x in APPS if x['key']==k),None)
-        href='{p:%s}'%(a['id'] if a else 'install');nm=a['name'] if a else 'Install'
-        d=f'data-k="{k}" data-name="{E(nm)}" data-line="{E(a["line"] if a else "Three steps and a USB cable.")}" data-shot="{a["screen"] if a else "launchpad-plain"}"'
-        keys+=f'<a class="k" href="{href}" {d} aria-label="{E(nm)}, key {KEYNAME.get(k,k)}"><b>{k}</b><small>{LETTERS[k]}</small></a>'
-    return f'''<div class="phone" id="phone"><div class="top"><i class="ear"></i><div class="glass">{shot("launchpad-aurora","Launchpad's home screen on a flip phone","scr",False)}</div></div>
-<div class="hinge"><i></i><i></i><i></i></div>
-<div class="base"><div class="soft"><i></i><i></i><i></i></div><div class="nav"><i class="call"></i><i class="pad"><em></em></i><i class="end"></i></div><div class="keys">{keys}</div></div></div>'''
+        nm=next((x['name'] for x in APPS if x['key']==k),'Get the starter kit')
+        keys+=key(k,f'Key {KEYNAME.get(k,k)}: {nm}',f'<b>{k}</b>{SUB.get(k) or f'<small>{LETTERS[k]}</small>'}','k')
+    return f'''<div class="phone" id="phone" tabindex="-1" role="group" aria-label="A flip phone you can try. Every key works.">
+<div class="edge">{key("ptt","Push-to-talk key: Sidekick","","ptt")}{key("volup","Volume up","","vu")}{key("voldn","Volume down","","vd")}{key("sos","Emergency key","","sos")}</div>
+<div class="top"><div class="face"><i class="ear"></i><em>T9Tools</em></div><div class="glass"><div class="disp" id="disp"><div class="hm" style="background-image:url(img/paper-aurora.webp)"><div class="pane clk"><p><i class="sig"></i>5G<i class="bat"></i></p><b id="pclock">7:35</b><span id="pdate">Sunday, December 27</span></div><div class="pane tiles">{tiles}</div></div><div class="ls" hidden></div><img class="scr" hidden alt="" width="480" height="854"><div class="msg" hidden></div><div class="vol" hidden></div><div class="bar3"><span>Notifs</span><span class="mid">Open</span><span>All Apps</span></div></div></div></div>
+<div class="neck"></div>
+<div class="base"><div class="well"><div class="ctl"><div class="sks">{key("left","Left softkey","<i></i>","sk s1")}{key("mid","Middle softkey","<i></i>","sk s2")}{key("right","Right softkey","<i></i>","sk s3")}</div>
+{key("spk","Speaker key: key sounds on or off",svg("M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"),"fn spk")}{key("call","Call key: get the starter kit",svg(HANG),"fn call")}
+<div class="pad">{key("up","Up","","au")}{key("lt","Left","","al")}{key("ok","OK","OK","ok")}{key("rt","Right","","ar")}{key("down","Down","","ad")}</div>
+{key("back","Back key",svg("M9 5v4h6a5 5 0 0 1 0 10H8v-2.4h7a2.6 2.6 0 0 0 0-5.2H9v4L3 10.2z"),"fn back")}{key("end","End key: back to the home screen",svg(HANG),"fn end")}</div><div class="keys">{keys}</div></div><i class="grille"></i></div>
+<script type="application/json" id="papps">{json.dumps(data,ensure_ascii=False).replace("</","<\\/")}</script></div>'''
 def cta(label='Start the upgrade'): return f'<a class="btn" href="{{p:install}}">{label}</a>'
 def nextapps(a):
     i=APPS.index(a);r=[APPS[(i+j)%len(APPS)] for j in (1,2,3)]
@@ -40,7 +53,7 @@ def home():
     return f'''<section class="hero"><div class="in"><div class="say"><h1>Upgrade your Sonim XP3+ 5G with T9Tools</h1>
 <p class="lead">A new home screen and ten apps made for real buttons. They’re free, with no ads, and you never need to touch the screen.</p>
 <p class="act">{cta()}<a class="btn line" href="{{p:launchpad}}">Meet Launchpad</a></p>
-<div class="now" aria-live="polite"><b id="nowname">Launchpad</b><span id="nowline">{E(BY["launchpad"]["line"])}</span><em>Press a key on the phone, or a number on your keyboard.</em></div></div>{phone()}</div></section>
+</div>{phone()}<div class="now"><div aria-live="polite"><b id="nowname">Go on, press the buttons</b><span id="nowline">Every key on this phone works. Number keys open the apps, and the arrows move around.</span></div><p class="act"><a class="btn line" id="nowgo" href="{{p:apps}}">See all the apps</a></p></div></div></section>
 <section class="lpband"><div class="in"><div><h2>Make the home screen yours</h2><p>Launchpad is the only third-party launcher designed for the Sonim XP3+ 5G. It replaces the home screen with nine big tiles, softkeys you choose, and a quick launch on every number key.</p><p class="act"><a class="btn sun" href="{{p:launchpad}}">See Launchpad</a></p></div>
 <div class="fan">{lid("launchpad-nostalgic","The Nostalgic look")}{lid("launchpad-minimal","The Minimal look")}{lid("launchpad-misty","The Modern look with the Misty ridges wallpaper")}{lid("launchpad-oldpc","The Old PC look")}{lid("launchpad-dark","The Dark look")}</div></div></section>
 <section class="keysec"><div class="in"><h2>One key for every app</h2><p class="lead">Take them all, or only the ones you want.</p><div class="caps">{grid}</div></div></section>
