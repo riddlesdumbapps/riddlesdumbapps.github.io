@@ -1,0 +1,16 @@
+/* Keypad version: 480x854 screen, about 320 points wide, no touch. Big type, one column, one highlight. */
+@font-face{font-family:Archivo;src:url(../static/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+*{box-sizing:border-box}html{scroll-behavior:auto}
+body{margin:0;background:#fff;color:#16140f;font:19px/1.4 Archivo,Roboto,sans-serif}
+.v{display:none}.v:target{display:block}.v:target~#home{display:none}
+section{padding:0 0 24px}
+h1{margin:0;padding:10px 12px;background:#ffc91f;font-size:27px;line-height:1.1;font-weight:850;font-stretch:112%}
+h2{font-size:21px;margin:22px 12px 6px;line-height:1.2}p{margin:12px}.l{font-size:20px;font-weight:600;line-height:1.3}.hint,.fine{font-size:16px;color:#57534a}
+ul,ol{margin:10px 12px 14px;padding-left:24px}li{margin:8px 0}
+img{display:block;margin:12px auto;width:62vw;max-width:240px;height:auto;border:6px solid #1b1c1e;border-radius:8px}
+a{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 12px;color:inherit;text-decoration:none;font-weight:700;border-top:1px solid #dcd9d0;font-size:20px;outline:0}
+a:last-of-type{border-bottom:1px solid #dcd9d0}
+a i{flex:0 0 36px;height:38px;border-radius:9px;background:#16140f;color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center}
+a span{line-height:1.15}a small{display:block;font-size:16px;font-weight:500;color:#57534a}
+a:hover,a:focus{background:#1b62be;color:#fff}a:hover small,a:focus small{color:#fff}a:hover i,a:focus i{background:#fff;color:#1b62be}
+.addr{font-size:23px;font-weight:800;overflow-wrap:anywhere;background:#ffc91f;margin:12px 0;padding:10px 12px}.soon{color:#57534a}

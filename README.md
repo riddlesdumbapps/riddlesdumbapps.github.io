@@ -1,0 +1,18 @@
+# T9Tools website
+
+- `docs/` is the finished site. GitHub Pages serves it (Settings, Pages, branch main, folder /docs). Any plain web host works too.
+- `docs/static/config.js` (made from `static/config.js`) holds the links: Buy Me a Coffee, starter kit, Pigeon, source zips. An empty link shows "coming soon".
+- `preview/` is the same site in one page, only for showing it privately as an artifact.
+
+## Change something
+Words: `content.py` (apps) and `build.py` (home, install, Launchpad, support, licences). Pictures: `screens/<name>.png`, 480x854; replace the file, keep the name. New app version: also change `ver` in `content.py`. Then `python3 build.py` (needs Pillow).
+
+Pictures of Weigh-In, To-Do, Nutrition Buddy, Pocketbook and Sidekick come from each app's `desktop/Shots.java` with the size set to 480x854 and made-up shop and town names. No real names, towns or numbers in pictures.
+
+## Keypad version
+`t9/` is for the phone's own browser: one column, big text, plain links. Number keys open apps, arrows move the highlight. `detect.js` (put in every page) sends an XP3+ there: by the model X320 in the browser's name, by asking the browser for the model, or because it is a small Android phone without touch. `?full=1` keeps the full site and is remembered; the footer's Keypad version link clears that.
+
+## Before going public
+- Licences: Snake and Bricks are GPL (source on GitHub). Sidekick (GPL voices) and Pigeon (AGPL) need their source zips online next to the downloads.
+- Pigeon stops sending about 90 days after its Signal version; the site says so.
+- Never upload signing keys.
