@@ -1,7 +1,7 @@
 /* Number keys open apps; arrows move the highlight. Works as plain links if this never runs. */
 (function(){
 var L=window.T9LINKS||{},d=document;
-d.querySelectorAll('[data-link]').forEach(function(a){var u=L[a.dataset.link]||'';if(/^https:\/\//.test(u))a.href=u;else{a.textContent='Coffee link coming soon';a.className='soon'}});
+d.querySelectorAll('[data-link]').forEach(function(a){var u=L[a.dataset.link]||'';if(/^https:\/\//.test(u))a.href=u+(a.dataset.path||'');else{a.textContent=a.dataset.link==='forum'?a.textContent+' (opening soon)':'Coffee link coming soon';a.className='soon'}});
 var h=location.host;if(h&&!/claude/.test(h))d.getElementById('addr').textContent=h+location.pathname.replace(/t9\/(index\.html)?$/,'').replace(/\/$/,'');
 if(/[?&]keypad=1/.test(location.search))try{localStorage.removeItem('t9view')}catch(e){}
 function view(){var v=location.hash.length>1&&d.getElementById(location.hash.slice(1));return v||d.getElementById('home')}

@@ -1,7 +1,7 @@
 {
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
-const L=window.T9LINKS||{},soon={coffee:'Coffee link coming soon',kit:'Download coming soon',pigeon:'Pigeon download coming soon',pigeonSource:'Source coming soon',sidekickSource:'Source coming soon'};
-$$('[data-link]').forEach(a=>{const k=a.dataset.link;if(/^https:\/\//.test(L[k]||''))a.href=L[k];else{a.textContent=soon[k]||'Coming soon';a.classList.add('soon');a.setAttribute('aria-disabled','true')}});
+const L=window.T9LINKS||{},soon={forum:'Opening soon',coffee:'Coffee link coming soon',kit:'Download coming soon',pigeon:'Pigeon download coming soon',pigeonSource:'Source coming soon',sidekickSource:'Source coming soon'};
+$$('[data-link]').forEach(a=>{const k=a.dataset.link;if(/^https:\/\//.test(L[k]||''))a.href=L[k]+(a.dataset.path||'');else{a.textContent=soon[k]||'Coming soon';a.classList.add('soon');a.setAttribute('aria-disabled','true')}});
 
 /* The phone at the top: a small working phone. screen is home, all, app or ask */
 const phone=$('#phone');

@@ -1,7 +1,7 @@
 # T9Tools website
 
 - `docs/` is the finished site. GitHub Pages serves it (Settings, Pages, branch main, folder /docs). Any plain web host works too.
-- `docs/static/config.js` (made from `static/config.js`) holds the links: Buy Me a Coffee, starter kit, Pigeon, source zips. An empty link shows "coming soon".
+- `docs/static/config.js` (made from `static/config.js`) holds the links: Buy Me a Coffee, forum, starter kit, Pigeon, source zips. An empty link shows "coming soon".
 - `preview/` is the same site in one page, only for showing it privately as an artifact.
 
 ## Change something
