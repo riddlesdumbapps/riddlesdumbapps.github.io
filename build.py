@@ -186,7 +186,7 @@ def t9():
 <section class="v" id="forum"><h1>Forum</h1><p class="l">Get help, suggest ideas and chat with other XP3+ owners.</p><a data-link="forum" data-path="/c/troubleshooting">Troubleshooting</a><a data-link="forum" data-path="/c/suggestions">Suggestions</a><a data-link="forum" data-path="/c/general">General chat</a><p>Writing is easier on a computer. The forum is on this same website there.</p><a href="#home">All apps</a></section>
 <section class="v" id="privacy"><h1>Private by design</h1><p class="l">What you write down stays on this phone. No T9Tools account, no ads, no tracking.</p><ul><li>Launchpad, To-Do, Weigh-In, Pocketbook and the games can’t go online.</li><li>Sidekick sends your questions to the web.</li><li>Meal photos go to Google, only if you set that up.</li><li>Tapedeck looks up covers when you ask.</li><li>Pigeon uses Signal.</li></ul><a href="#home">All apps</a></section>
 <section class="v" id="coffee"><h1>Buy me a coffee</h1><p class="l">T9Tools is free, with no ads. A coffee helps pay for the next app.</p><a data-link="coffee">Open the coffee page</a><p>It’s easier to pay on a computer or tablet. The link is on this same website there.</p><a href="#home">All apps</a></section>''')
-    home=f'<section id="home"><h1>T9Tools</h1><p class="l">A new home screen and ten apps for this phone. Free, no ads, all buttons.</p><p class="hint">Press a number, or use the arrows and OK.</p><nav>{rows}<a class="go" href="#get" data-k="#"><i>#</i><span>How to upgrade</span></a></nav><a href="#forum">Forum</a><a href="#privacy">Privacy</a><a href="#coffee">Buy me a coffee</a><a href="../index.html?full=1" id="full">Full website</a><p class="fine">By riddlesdumbapps. Not connected with Sonim Technologies.</p></section>'
+    home=f'<section id="home"><h1>T9Tools</h1><p class="l">A new home screen and ten apps for this phone. Free, no ads, all buttons.</p><p class="hint">Press a number, or use the arrows and OK.</p><nav>{rows}<a class="go" href="#get" data-k="#"><i>#</i><span>How to upgrade</span></a></nav><a href="#forum">Forum</a><a href="#privacy">Privacy</a><a href="#coffee">Buy me a coffee</a><a href="../?full=1" id="full">Full website</a><p class="fine">By riddlesdumbapps. Not connected with Sonim Technologies.</p></section>'
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>T9Tools keypad version</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="../img/icon-launchpad.png"><link rel="stylesheet" href="t9.css"></head><body>{"".join(L)}{home}<script src="../static/config.js"></script><script src="t9.js"></script></body></html>'''
 
 def main():
@@ -213,12 +213,13 @@ def main():
     open('docs/.nojekyll','w').close()
     open('docs/t9/index.html','w').write(t9())
     detect=open('detect.js').read()
-    link=lambda s:re.sub(r'\{p:([a-z-]+)\}',lambda m:'t9/index.html?keypad=1' if m[1]=='keypad' else m[1]+'.html',s)
+    link=lambda s:re.sub(r'\{p:([a-z-]+)\}',lambda m:'t9/?keypad=1' if m[1]=='keypad' else m[1]+'.html',s)
     for k,(t,d,b) in pages.items():
         nav=NAV.replace('{p:%s}">'%('apps' if k in BY and k!='launchpad' else k),'{p:%s}" aria-current="page">'%('apps' if k in BY and k!='launchpad' else k))
         open(f'docs/{k}.html','w').write(link(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>{detect}</script><title>{E(t)}</title><meta name="description" content="{E(d)}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffc91f"><link rel="icon" href="img/icon-launchpad.png"><link rel="preload" href="static/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="static/site.css"></head><body>{nav}<main id="main">{b}</main>{FOOT}<script src="static/config.js"></script><script src="static/site.js"></script></body></html>'))
     # Private preview: every page inside one document, so it can be shown as an artifact
     shutil.copytree('docs','preview')
+    f='preview/t9/index.html';x=open(f).read();open(f,'w').write(x.replace('../?full=1','../index.html?full=1'))
     for k in pages: os.remove(f'preview/{k}.html')
     hl=lambda s:re.sub(r'\{p:([a-z-]+)\}',lambda m:'#home' if m[1]=='index' else '#'+m[1],s)
     views=''.join(f'<div class="view" data-view="{"home" if k=="index" else k}"{"" if k=="index" else " hidden"}>{b}</div>' for k,(t,d,b) in pages.items())
