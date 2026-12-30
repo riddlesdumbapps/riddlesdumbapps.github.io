@@ -100,7 +100,7 @@ def app(a):
     early='<p class="early">Early version</p>' if a.get('early') else ''
     return f'''<div class="app {'game ' if a.get('game') else ''}a-{a['id']}"><section class="ahero"><div class="in"><div class="say">{icon(a,72)}<h1>{a['name']}</h1>{early}<p class="lead">{E(a['line'])}</p><p>{E(a['intro'])}</p><p class="act">{cta("Get it with the kit" if not a.get("early") else "How to get it")}</p></div><div class="stage">{stage}</div></div></section>
 <section class="feat"><div class="in"><div class="rows">{feats}</div></div></section>
-<section class="shots"><div class="in"><h2>On the phone</h2><div class="strip" style="--n:{ {7:4}.get(len(s),max(len(s),5)) }">{''.join(fig(n,c) for n,c in s)}</div></div></section>
+<section class="shots"><div class="in"><h2>On the phone</h2><div class="strip large" style="--n:{4 if len(s) in (4,7) else 3}">{''.join(fig(n,c) for n,c in s)}</div></div></section>
 <section class="note"><div class="in"><div><h2>Good to know</h2><ul>{note}<li>These pictures show version {a['ver']}, with made-up sample data.</li></ul></div><div><h2>Try another key</h2>{nextapps(a)}</div></div></section></div>'''
 
 def apps():
