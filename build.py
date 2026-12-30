@@ -98,10 +98,14 @@ def app(a):
     feats=''.join(f'<div><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t,d in a['feats'])
     note=''.join(f'<li>{E(n)}</li>' for n in a['notes'])
     star=f'<p class="star">* {E(a["star"])}</p>' if a.get('star') else ''
+    disc=f'<p class="disc">{E(a["disc"])}</p>' if a.get('disc') else ''
+    safe=''
+    if a.get('safe'):
+        safe=f'<section class="feat safe"><div class="in"><h2>Privacy and security</h2><div class="rows">'+''.join(f'<div><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t,d in a['safe'])+f'</div><p class="src">Want to check for yourself? <a data-link="{a["id"]}Source">Read the source code</a></p><div class="upd"><h3>Keep it up to date</h3><p>{E(a["update"])}</p></div></div></section>'
     early='<p class="early">Early version</p>' if a.get('early') else ''
-    return f'''<div class="app {'game ' if a.get('game') else ''}a-{a['id']}"><section class="ahero"><div class="in"><div class="say">{icon(a,72)}<h1>{a['name']}</h1>{early}<p class="lead">{E(a['line'])}</p><p>{E(a['intro'])}</p><p class="act">{cta("Get it with the kit" if not a.get("early") else "How to get it")}</p></div><div class="stage">{stage}</div></div></section>
+    return f'''<div class="app {'game ' if a.get('game') else ''}a-{a['id']}"><section class="ahero"><div class="in"><div class="say">{icon(a,72)}<h1>{a['name']}</h1>{early}<p class="lead">{E(a['line'])}</p><p>{E(a['intro'])}</p>{disc}<p class="act">{cta("Get it with the kit" if not a.get("early") else "How to get it")}</p></div><div class="stage">{stage}</div></div></section>
 <section class="feat"><div class="in"><div class="rows">{feats}</div></div></section>
-<section class="shots"><div class="in"><h2>On the phone</h2><div class="strip large" style="--n:{4 if len(s) in (4,7) else 3}">{''.join(fig(n,c) for n,c in s)}</div></div></section>
+<section class="shots"><div class="in"><h2>On the phone</h2><div class="strip large" style="--n:{4 if len(s) in (4,7) else 3}">{''.join(fig(n,c) for n,c in s)}</div></div></section>{safe}
 <section class="note"><div class="in"><div><h2>Good to know</h2><ul>{note}<li>These pictures show version {a['ver']}, with made-up sample data.</li></ul></div><div><h2>Try another key</h2>{nextapps(a)}</div>{star}</div></section></div>'''
 
 def apps():
@@ -143,7 +147,7 @@ def privacy():
     on=[('sidekick','Your questions go to Tavily for web search. If you connect Google’s Gemini, your voice and questions go to Google too. It uses the microphone only for asking by voice.'),
      ('nutrition-buddy','Your food log stays on the phone. Meal photos are off until you add your own Google key, and the app explains that photos go to Google before you do. If a barcode isn’t on the phone, it can look up the number online. You can turn that off.'),
      ('tapedeck','Plays the music on your phone. When you ask it to find a cover, it looks up the album and artist online.'),
-     ('pigeon','Messages and calls go through Signal, with Signal’s end-to-end encryption. You need a Signal account.')]
+     ('pigeon','Messages and calls go through Signal, with Signal’s end-to-end encryption. Signal’s service knows the phone number your account is registered with. Pigeon is unofficial, and its page says more about privacy and security.')]
     li=lambda l:''.join(f'<li><b>{"The games" if i=="games" else BY[i]["name"]}.</b> {E(t)}</li>' for i,t in l)
     return f'''<section class="phead"><div class="in"><h1>Your information stays on your phone</h1><p class="lead">What you write down in these apps is saved on the phone in your hand. There’s no T9Tools account and no T9Tools cloud, so we never see it.</p></div></section>
 <section class="help"><div class="in"><div><h2>Never goes online</h2><p>These apps don’t have Android’s internet permission. So they can’t reach the internet at all.</p><ul>{li(off)}</ul></div>
@@ -173,12 +177,16 @@ def build_pages():
 NAV='''<a class="skip" href="#main">Skip to the page</a><header class="bar"><div class="in"><a class="logo" href="{p:index}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>T9Tools</a><nav aria-label="Main"><a href="{p:launchpad}">Launchpad</a><a href="{p:apps}">Apps</a><a href="{p:install}">Upgrade</a><a href="{p:forum}">Forum</a><a href="{p:support}">Buy me a coffee</a></nav></div></header>'''
 FOOT='''<footer><div class="in"><div><b>T9Tools</b><p>Made for the Sonim XP3+ 5G by riddlesdumbapps. Not connected with Sonim Technologies.</p></div><nav aria-label="Footer"><a href="{p:install}">How to upgrade</a><a href="{p:forum}">Forum</a><a href="{p:support}">Buy me a coffee</a><a href="{p:privacy}">Privacy</a><a href="{p:about}">Licences and source</a><a href="{p:keypad}">Keypad version</a></nav></div></footer>'''
 
+def t9more(a):
+    if not a.get('t9more'): return ''
+    h,l,p=a['t9more'];return f'<h2>{E(h)}</h2><p>{E(l)}</p><h2>Privacy and updates</h2><ul>'+''.join(f'<li>{E(x)}</li>' for x in p)+'</ul>'
+
 def t9():
     L=[]
     order='123456789*0'
     rows=''.join(f'<a href="#{a["id"]}" data-k="{a["key"]}"><i>{a["key"]}</i><span>{a["name"]}<small>{E(a["tag"])}</small></span></a>' for a in APPS)
     for a in APPS:
-        L.append(f'<section class="v" id="{a["id"]}"><h1>{a["name"]}</h1><p class="l">{E(a["line"])}</p><img src="../img/t9-{a["id"]}.webp" width="{T9W}" height="{T9H}" alt="" loading="lazy"><ul>{"".join(f"<li>{E(x)}</li>" for x in a["short"])}</ul><a href="#get">How to get it</a><a href="#home">All apps</a></section>')
+        L.append(f'<section class="v" id="{a["id"]}"><h1>{a["name"]}</h1><p class="l">{E(a["line"])}</p><img src="../img/t9-{a["id"]}.webp" width="{T9W}" height="{T9H}" alt="" loading="lazy"><ul>{"".join(f"<li>{E(x)}</li>" for x in a["short"])}</ul>{t9more(a)}<a href="#get">How to get it</a><a href="#home">All apps</a></section>')
     L.append('''<section class="v" id="get"><h1>How to upgrade</h1><p class="l">You need a computer and a USB cable that carries data.</p>
 <h2>Now, on this phone</h2><ol><li>Open Settings, then About phone.</li><li>Press OK on Build number seven times.</li><li>Go Back, open System, then Developer options.</li><li>Turn on USB debugging.</li></ol><a href="#nodev">No Developer options?</a>
 <h2>Then, on a computer</h2><p>Open this address:</p><p class="addr" id="addr">this same website</p><ol start="5"><li>Download the starter kit and run it.</li><li>Plug this phone in and press Allow.</li><li>Wait for ALL DONE.</li></ol><p>Your things stay on the phone, and your old home screen is one setting away.</p><a href="#home">All apps</a></section>
