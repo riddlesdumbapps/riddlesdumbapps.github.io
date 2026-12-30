@@ -104,7 +104,7 @@ def app(a):
 <section class="note"><div class="in"><div><h2>Good to know</h2><ul>{note}<li>These pictures show version {a['ver']}, with made-up sample data.</li></ul></div><div><h2>Try another key</h2>{nextapps(a)}</div></div></section></div>'''
 
 def apps():
-    r=''.join(f'<a class="arow" href="{{p:{a["id"]}}}">{lid(a["screen"],a["name"])}<span class="t">{icon(a,52)}<b>{a["name"]}</b><span>{E(a["line"])}</span><em>{E(a["tag"])}</em></span></a>' for a in APPS)
+    r=''.join(f'<a class="arow" href="{{p:{a["id"]}}}">{lid(a["screen"],a["name"])}<span class="t">{icon(a,52)}<b>{a["name"]}</b><span>{E(a["line"]+(" "+a["more"] if a.get("more") else ""))}</span><em>{E(a["tag"])}</em></span></a>' for a in APPS)
     return f'<section class="phead"><div class="in"><h1>All eleven apps</h1><p class="lead">Every one is made for a keypad and works without touch. Open any of them for a closer look.</p></div></section><section class="alist"><div class="in">{r}</div></section>'
 
 def install():
