@@ -14,7 +14,7 @@ dict(id='pigeon',key='2',name='Pigeon',tag='Signal messages',ver='0.2.0',screen=
   ('It matches your phone','Colours come from your wallpaper, in light and dark.')],
  screens=[('pigeon-chat','A chat, ready to send'),('pigeon-chats-dark','Your chats, in dark mode'),('pigeon-menu','Number keys pick from the menu'),('pigeon-new','Start a new chat'),('pigeon-person','One person’s page')],
  short=['Read and send Signal messages with the arrows and softkeys.','Sign up here, or link to the Signal account on your other phone.','Needs a new version every two to three months.'],
- notes=['Signing in and sending messages work on a real XP3+ 5G. Calls and groups have had less testing.','Signal apps stop sending about 90 days after they are made, so Pigeon needs an update every two to three months.','Pigeon is an independent app built on Signal’s open source code. Signal Messenger doesn’t make it or support it.']),
+ notes=['Messages, group chats and calls have all been tried on a real XP3+ 5G.','Signal apps stop sending about 90 days after they are made, so Pigeon needs an update every two to three months.','Pigeon is an independent app built on Signal’s open source code. Signal Messenger doesn’t make it or support it.']),
 dict(id='sidekick',key='3',name='Sidekick',tag='Ask anything',ver='1.7',screen='sidekick-listen',
  line='Press once, ask out loud, and read a short answer in big text.',
  intro='When does the library close? How long do I boil an egg? Sidekick listens, looks it up on the web and gives you the answer first, so you never need to scroll through a page of results.',
