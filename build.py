@@ -14,15 +14,11 @@ def shot(n,alt,cls='',lazy=True):
     w,h=SZ[n];return f'<img class="{cls}" src="img/{n}.webp" width="{w}" height="{h}" alt="{E(alt)}"{" loading=lazy" if lazy else ""} decoding="async">'
 def icon(a,s=56):
     e='svg' if a['id']=='pigeon' else 'png';return f'<img class="ic" src="img/icon-{a["id"]}.{e}" width="{s}" height="{s}" alt="">'
-def lid(n,alt,cls='',lazy=True): return f'<span class="lid {cls}"><i class="ear"></i>{shot(n,alt,"scr",lazy)}</span>'
+def lid(n,alt,cls='',lazy=True): return f'<span class="lid {cls}"><span class="top"><span class="face"><i class="ear"></i><em aria-hidden="true">T9Tools</em></span><span class="glass">{shot(n,alt,"scr",lazy)}</span></span><i class="neck"></i></span>'
 def fig(n,cap): return f'<figure>{lid(n,cap)}<figcaption>{E(cap)}</figcaption></figure>'
-LOOKPICS=[('launchpad-aurora','The Modern look'),('launchpad-notes','Notifications'),('launchpad-minimal','The Minimal look'),('launchpad-nostalgic','The Nostalgic look'),('launchpad-oldpc','The Old PC look')]
-def phone():
-    """The phone at the top of the home page. Every key works: static/site.js holds what they do."""
-    data=[dict(k=a['key'],id=a['id'],name=a['name'],line=a['line'],href='{p:%s}'%a['id'],pics=LOOKPICS if a['id']=='launchpad' else a['screens']) for a in APPS]
-    data.append(dict(k='#',id='install',name='Get the starter kit',line='Three steps and a USB cable put the apps on your phone.',href='{p:install}',pics=[]))
-    tiles=''.join(f'<span class="t{" lit" if a["key"]=="5" else ""}" data-app="{i}">{icon(a,56)}<b>{E(a["name"].replace("Nutrition Buddy","Nutrition").replace("Dumb Mining","Mining"))}</b></span>' for i,a in enumerate(APPS[:9]))
-    def key(act,label,inner='',cls=''): return f'<button type="button" class="{cls}" data-act="{act}" aria-label="{E(label)}">{inner}</button>'
+def keypad(live):
+    """The keypad half and the side keys: real buttons on the home page, a plain drawing elsewhere."""
+    def key(act,label,inner='',cls=''): return f'<button type="button" class="key {cls}" data-act="{act}" aria-label="{E(label)}">{inner}</button>' if live else f'<span class="key {cls}">{inner}</span>'
     def svg(d): return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
     HANG='M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.99.99 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67a.99.99 0 0 1 0 1.41l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.3 11.3 0 0 0-2.67-1.85.99.99 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z'
     SUB={'1':svg('M18.5 6a5.5 5.5 0 0 0-4.4 8.8H9.9A5.5 5.5 0 1 0 5.5 17h13a5.5 5.5 0 0 0 0-11zm-13 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zm13 0a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z'),'*':svg('M18 9h-1V7A5 5 0 0 0 7 7v2H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1zM9 7a3 3 0 0 1 6 0v2H9z'),'#':svg('M12 3 4 12h4v7h8v-7h4zm0 3 3.6 4H14v7h-4v-7H8.4z')}
@@ -30,14 +26,25 @@ def phone():
     for k in '123456789*0#':
         nm=next((x['name'] for x in APPS if x['key']==k),'Get the starter kit')
         keys+=key(k,f'Key {KEYNAME.get(k,k)}: {nm}',f'<b>{k}</b>{SUB.get(k) or f'<small>{LETTERS[k]}</small>'}','k')
-    return f'''<div class="phone" id="phone" tabindex="-1" role="group" aria-label="A flip phone you can try. Every key works.">
-<div class="edge">{key("ptt","Push-to-talk key: Sidekick","","ptt")}{key("volup","Volume up","","vu")}{key("voldn","Volume down","","vd")}{key("sos","Emergency key","","sos")}</div>
-<div class="top"><div class="face"><i class="ear"></i><em>T9Tools</em></div><div class="glass"><div class="disp" id="disp"><div class="hm" style="background-image:url(img/paper-aurora.webp)"><div class="pane clk"><p><i class="sig"></i>5G<i class="bat"></i></p><b id="pclock">7:35</b><span id="pdate">Sunday, December 27</span></div><div class="pane tiles">{tiles}</div></div><div class="ls" hidden></div><img class="scr" hidden alt="" width="480" height="854"><div class="msg" hidden></div><div class="vol" hidden></div><div class="bar3"><span>Notifs</span><span class="mid">Open</span><span>All Apps</span></div></div></div></div>
-<div class="neck"></div>
-<div class="base"><div class="well"><div class="ctl"><div class="sks">{key("left","Left softkey","<i></i>","sk s1")}{key("mid","Middle softkey","<i></i>","sk s2")}{key("right","Right softkey","<i></i>","sk s3")}</div>
+    return f'''<div class="edge">{key("ptt","Push-to-talk key: Sidekick","","ptt")}{key("volup","Volume up","","vu")}{key("voldn","Volume down","","vd")}{key("sos","Emergency key","","sos")}</div>''',f'''<div class="base"><div class="well"><div class="ctl"><div class="sks">{key("left","Left softkey","<i></i>","sk s1")}{key("mid","Middle softkey","<i></i>","sk s2")}{key("right","Right softkey","<i></i>","sk s3")}</div>
 {key("spk","Speaker key: key sounds on or off",svg("M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"),"fn spk")}{key("call","Call key: get the starter kit",svg(HANG),"fn call")}
 <div class="pad">{key("up","Up","","au")}{key("lt","Left","","al")}{key("ok","OK","OK","ok")}{key("rt","Right","","ar")}{key("down","Down","","ad")}</div>
-{key("back","Back key",svg("M9 5v4h6a5 5 0 0 1 0 10H8v-2.4h7a2.6 2.6 0 0 0 0-5.2H9v4L3 10.2z"),"fn back")}{key("end","End key: back to the home screen",svg(HANG),"fn end")}</div><div class="keys">{keys}</div></div><i class="grille"></i></div>
+{key("back","Back key",svg("M9 5v4h6a5 5 0 0 1 0 10H8v-2.4h7a2.6 2.6 0 0 0 0-5.2H9v4L3 10.2z"),"fn back")}{key("end","End key: back to the home screen",svg(HANG),"fn end")}</div><div class="keys">{keys}</div></div><i class="grille"></i></div>'''
+def still(n,alt,cls=''):
+    edge,base=keypad(False)
+    return f'<div class="phone still {cls}">{edge}<span class="top"><span class="face"><i class="ear"></i><em aria-hidden="true">T9Tools</em></span><span class="glass">{shot(n,alt,"scr",False)}</span></span><div class="neck"></div>{base}</div>'.replace('<div class="base"','<div aria-hidden="true" class="base"')
+LOOKPICS=[('launchpad-aurora','The Modern look'),('launchpad-notes','Notifications'),('launchpad-minimal','The Minimal look'),('launchpad-nostalgic','The Nostalgic look'),('launchpad-oldpc','The Old PC look')]
+def phone():
+    """The phone at the top of the home page. Every key works: static/site.js holds what they do."""
+    data=[dict(k=a['key'],id=a['id'],name=a['name'],line=a['line'],href='{p:%s}'%a['id'],pics=LOOKPICS if a['id']=='launchpad' else a['screens']) for a in APPS]
+    data.append(dict(k='#',id='install',name='Get the starter kit',line='Three steps and a USB cable put the apps on your phone.',href='{p:install}',pics=[]))
+    tiles=''.join(f'<span class="t{" lit" if a["key"]=="5" else ""}" data-app="{i}">{icon(a,56)}<b>{E(a["name"].replace("Nutrition Buddy","Nutrition").replace("Dumb Mining","Mining"))}</b></span>' for i,a in enumerate(APPS[:9]))
+    edge,base=keypad(True)
+    return f'''<div class="phone" id="phone" tabindex="-1" role="group" aria-label="A flip phone you can try. Every key works.">
+{edge}
+<div class="top"><div class="face"><i class="ear"></i><em>T9Tools</em></div><div class="glass"><div class="disp" id="disp"><div class="hm" style="background-image:url(img/paper-aurora.webp)"><div class="pane clk"><p><i class="sig"></i>5G<i class="bat"></i></p><b id="pclock">7:35</b><span id="pdate">Sunday, December 27</span></div><div class="pane tiles">{tiles}</div></div><div class="ls" hidden></div><img class="scr" hidden alt="" width="480" height="854"><div class="msg" hidden></div><div class="vol" hidden></div><div class="bar3"><span>Notifs</span><span class="mid">Open</span><span>All Apps</span></div></div></div></div>
+<div class="neck"></div>
+{base}
 <script type="application/json" id="papps">{json.dumps(data,ensure_ascii=False).replace("</","<\\/")}</script></div>'''
 def cta(label='Start the upgrade'): return f'<a class="btn" href="{{p:install}}">{label}</a>'
 def nextapps(a):
@@ -62,7 +69,7 @@ def home():
 <div><h3>Text you can read at arm’s length</h3><p>Screens are drawn for the phone’s own 480 by 854 display. Launchpad’s app list comes in four sizes.</p></div>
 <div><h3>Your things stay yours</h3><p>There are no ads and no T9Tools account. To-Do, Weigh-In, Pocketbook and the games don’t use the internet at all.</p></div>
 <div><h3>You can change your mind</h3><p>Nothing on the phone is erased. Your old home screen is still there, one setting away.</p></div>
-</div><div class="strip">{fig("pocketbook-report","Pocketbook")}{fig("sidekick-answer","Sidekick")}{fig("tapedeck-hifi-side","Tapedeck")}{fig("to-do-list","To-Do")}{fig("weigh-in-main","Weigh-In")}{fig("dumb-snake-play","Dumb Snake")}</div></div></section>
+</div><div class="strip" style="--n:6">{fig("pocketbook-report","Pocketbook")}{fig("sidekick-answer","Sidekick")}{fig("tapedeck-hifi-side","Tapedeck")}{fig("to-do-list","To-Do")}{fig("weigh-in-main","Weigh-In")}{fig("dumb-snake-play","Dumb Snake")}</div></div></section>
 <section class="steps"><div class="in"><h2>The upgrade takes a computer and a USB cable</h2><ol><li><b>Turn on USB debugging</b><span>It’s a switch in the phone’s settings. We show you where.</span></li><li><b>Run the starter kit</b><span>Download it to a Windows, Mac or Ubuntu computer and open it.</span></li><li><b>Plug in and press Allow</b><span>The kit installs the apps, then Launchpad says hello.</span></li></ol><p class="act">{cta("Show me each step")}</p></div></section>'''
 
 THEMES=[('modern','Modern','launchpad-aurora','Colours taken from your wallpaper, with frosted glass behind the icons.'),('minimal','Minimal','launchpad-minimal','Black on white. Nothing else.'),('dark','Dark','launchpad-dark','White on black, easy on the eyes at night.'),('nostalgic','Nostalgic','launchpad-nostalgic','The green screen you had in 2001, blocky letters and all.'),('oldpc','Old PC','launchpad-oldpc','Blue skies, green hills and folders that open like windows.')]
@@ -87,13 +94,13 @@ def launchpad():
 
 def app(a):
     s=a['screens'];hero=(s*3)[:3]
-    stage=''.join(lid(n,c,x,False) for (n,c),x in zip([hero[1],hero[2],hero[0]],['l','r','front']))
+    stage=lid(*hero[1],'left',False)+still(*hero[0])+lid(*hero[2],'right',False)
     feats=''.join(f'<div><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t,d in a['feats'])
     note=''.join(f'<li>{E(n)}</li>' for n in a['notes'])
     early='<p class="early">Early version</p>' if a.get('early') else ''
     return f'''<div class="app {'game ' if a.get('game') else ''}a-{a['id']}"><section class="ahero"><div class="in"><div class="say">{icon(a,72)}<h1>{a['name']}</h1>{early}<p class="lead">{E(a['line'])}</p><p>{E(a['intro'])}</p><p class="act">{cta("Get it with the kit" if not a.get("early") else "How to get it")}</p></div><div class="stage">{stage}</div></div></section>
 <section class="feat"><div class="in"><div class="rows">{feats}</div></div></section>
-<section class="shots"><div class="in"><h2>On the phone</h2><div class="strip">{''.join(fig(n,c) for n,c in s)}</div></div></section>
+<section class="shots"><div class="in"><h2>On the phone</h2><div class="strip" style="--n:{ {7:4}.get(len(s),max(len(s),5)) }">{''.join(fig(n,c) for n,c in s)}</div></div></section>
 <section class="note"><div class="in"><div><h2>Good to know</h2><ul>{note}<li>These pictures show version {a['ver']}, with made-up sample data.</li></ul></div><div><h2>Try another key</h2>{nextapps(a)}</div></div></section></div>'''
 
 def apps():
