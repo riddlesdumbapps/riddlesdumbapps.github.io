@@ -97,11 +97,12 @@ def app(a):
     stage=lid(*hero[1],'left',False)+still(*hero[0])+lid(*hero[2],'right',False)
     feats=''.join(f'<div><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t,d in a['feats'])
     note=''.join(f'<li>{E(n)}</li>' for n in a['notes'])
+    star=f'<p class="star">* {E(a["star"])}</p>' if a.get('star') else ''
     early='<p class="early">Early version</p>' if a.get('early') else ''
     return f'''<div class="app {'game ' if a.get('game') else ''}a-{a['id']}"><section class="ahero"><div class="in"><div class="say">{icon(a,72)}<h1>{a['name']}</h1>{early}<p class="lead">{E(a['line'])}</p><p>{E(a['intro'])}</p><p class="act">{cta("Get it with the kit" if not a.get("early") else "How to get it")}</p></div><div class="stage">{stage}</div></div></section>
 <section class="feat"><div class="in"><div class="rows">{feats}</div></div></section>
 <section class="shots"><div class="in"><h2>On the phone</h2><div class="strip large" style="--n:{4 if len(s) in (4,7) else 3}">{''.join(fig(n,c) for n,c in s)}</div></div></section>
-<section class="note"><div class="in"><div><h2>Good to know</h2><ul>{note}<li>These pictures show version {a['ver']}, with made-up sample data.</li></ul></div><div><h2>Try another key</h2>{nextapps(a)}</div></div></section></div>'''
+<section class="note"><div class="in"><div><h2>Good to know</h2><ul>{note}<li>These pictures show version {a['ver']}, with made-up sample data.</li></ul></div><div><h2>Try another key</h2>{nextapps(a)}</div>{star}</div></section></div>'''
 
 def apps():
     r=''.join(f'<a class="arow" href="{{p:{a["id"]}}}">{lid(a["screen"],a["name"])}<span class="t">{icon(a,52)}<b>{a["name"]}</b><span>{E(a["line"]+(" "+a["more"] if a.get("more") else ""))}</span><em>{E(a["tag"])}</em></span></a>' for a in APPS)
