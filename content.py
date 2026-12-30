@@ -71,7 +71,7 @@ dict(id='weigh-in',key='7',name='Weigh-In',tag='Weight',ver='2.1',screen='weigh-
  screens=[('weigh-in-main','Trend and forecast'),('weigh-in-coach','Texting your coach'),('weigh-in-forecast','When you might get there'),('weigh-in-patterns','Your weekday pattern'),('weigh-in-log','Every entry'),('weigh-in-dark','The dark theme')],
  short=['Type your weight, press OK, done.','A trend line and a forecast for your goal.','Works without internet.'],
  notes=['The coach isn’t AI and isn’t a person. Its answers were written ahead of time, and your chat stays on the phone.','No internet permission, no account. Export your history as a spreadsheet file whenever you like.']),
-dict(id='pocketbook',key='8',name='Pocketbook',tag='Money',ver='1.4',screen='pocketbook-home',
+dict(id='pocketbook',key='8',name='Pocketbook',tag='Money',ver='2.0',screen='pocketbook-home',
  line='Know what is left this month before you spend it.',
  intro='Type an amount or photograph the receipt. Pocketbook reads the total, the date and the store on the phone itself, then shows how much of the month’s budget is left.',
  feats=[('Receipts read offline','The picture never leaves the phone. Check what it read, then save.'),
