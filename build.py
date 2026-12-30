@@ -58,7 +58,7 @@ def home():
         if a: grid+=f'<a class="cap" href="{{p:{a["id"]}}}"><i>{k}</i>{icon(a,60)}<b>{a["name"]}</b><span>{E(a["line"])}</span></a>'
         else: grid+='<a class="cap go" href="{p:install}"><i>#</i><b>Get the starter kit</b><span>One free download puts the apps on the phone for you.</span></a>'
     return f'''<section class="hero"><div class="in"><div class="say"><h1>Upgrade your Sonim XP3+ 5G with T9Tools</h1>
-<p class="lead">A new home screen and ten apps made for real buttons. They’re free, with no ads, and you never need to touch the screen.</p>
+<p class="lead">A new home screen and ten apps made for real buttons. They’re free, with no ads, and fully optimized to take advantage of every key.</p>
 <p class="act">{cta()}<a class="btn line" href="{{p:launchpad}}">Meet Launchpad</a></p>
 </div>{phone()}<div class="now"><div aria-live="polite"><b id="nowname">Go on, press the buttons</b><span id="nowline">Every key on this phone works. Number keys open the apps, and the arrows move around.</span></div><p class="act"><a class="btn line" id="nowgo" href="{{p:apps}}">See all the apps</a></p></div></div></section>
 <section class="lpband"><div class="in"><div><h2>Make the home screen yours</h2><p>Launchpad is the only third-party launcher designed for the Sonim XP3+ 5G. It replaces the home screen with nine big tiles, softkeys you choose, and a quick launch on every number key.</p><p class="act"><a class="btn sun" href="{{p:launchpad}}">See Launchpad</a></p></div>
