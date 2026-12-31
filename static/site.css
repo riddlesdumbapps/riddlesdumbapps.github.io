@@ -168,3 +168,6 @@ footer{background:var(--ink);color:#fff;padding-block:44px}footer .in{display:fl
 .wroom{background:#d5f2dd}.room{display:flex;margin-top:28px;min-height:110px;gap:6px}.room span{display:grid;align-content:center;padding:14px;border-radius:16px;line-height:1.3}.room .a{background:var(--ink);color:#fff;flex:0 0 clamp(92px,9%,120px)}.room .b{flex:1;border:3px dashed var(--ink);padding-left:24px}.room .b b{font-size:clamp(20px,2.4vw,30px)}
 .shots>.in>h2+.strip{margin-top:36px}
 @media(max-width:760px){.two,.wsplit{grid-template-columns:minmax(0,1fr)}.wfacts .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}.crop{height:360px}.crop.nums{height:410px}.crop .phone{--u:11px}.wtype .wtext{order:-1}}
+.wnet .wide{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}.wnet .h td{font-weight:700;color:var(--soft);font-size:15px;padding-bottom:4px;border:0}.wnet td{font-size:16px;line-height:1.35}
+.wphoto{background:var(--sun)}.wphoto svg{width:min(420px,100%);margin:auto;display:block}
+@media(max-width:760px){.wnet .wide{grid-template-columns:minmax(0,1fr)}.wphoto svg{width:min(260px,80%);margin:0}}
