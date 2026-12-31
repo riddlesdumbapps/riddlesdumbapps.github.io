@@ -4,6 +4,7 @@ Needs Python 3 and Pillow. Words are in content.py, links are in static/config.j
 import html,json,os,re,shutil,sys
 from PIL import Image
 from content import APPS
+import whyphone
 H=os.path.dirname(os.path.abspath(__file__));os.chdir(H)
 E=lambda s:html.escape(s,quote=True)
 BY={a['id']:a for a in APPS}
@@ -174,13 +175,14 @@ def build_pages():
     'forum':('Forum | T9Tools','Get help, suggest ideas and chat with other Sonim XP3+ 5G owners.',forum()),
     'support':('Buy me a coffee | T9Tools','Support the maker of T9Tools.',support()),
     'privacy':('Privacy | T9Tools','What T9Tools apps keep on your phone, what goes online and which permissions they use.',privacy()),
+    'why-xp3':('Why the Sonim XP3+ 5G | T9Tools','Choosing a dumbphone in Canada or the United States? Price, battery, 5G, softkeys and privacy of the Sonim XP3+ 5G, with checked facts.',whyphone.page(still,lid,fig,cta)),
     'about':('Licences and source | T9Tools','Licences, source code and credits for T9Tools.',about()),
     'launchpad':('Launchpad for the Sonim XP3+ 5G','The only third-party launcher designed for the Sonim XP3+ 5G.',launchpad())}
     for a in APPS[1:]: P[a['id']]=(f"{a['name']} | T9Tools",a['line'],app(a))
     return P
 
 NAV='''<a class="skip" href="#main">Skip to the page</a><header class="bar"><div class="in"><a class="logo" href="{p:index}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>T9Tools</a><nav aria-label="Main"><a href="{p:launchpad}">Launchpad</a><a href="{p:apps}">Apps</a><a href="{p:install}">Upgrade</a><a href="{p:forum}">Forum</a><a href="{p:support}">Buy me a coffee</a></nav></div></header>'''
-FOOT='''<footer><div class="in"><div><b>T9Tools</b><p>Made for the Sonim XP3+ 5G by riddlesdumbapps. Not connected with Sonim Technologies.</p></div><nav aria-label="Footer"><a href="{p:install}">How to upgrade</a><a href="{p:forum}">Forum</a><a href="{p:support}">Buy me a coffee</a><a href="{p:privacy}">Privacy</a><a href="{p:about}">Licences and source</a><a href="{p:keypad}">Keypad version</a></nav></div></footer>'''
+FOOT='''<footer><div class="in"><div><b>T9Tools</b><p>Made for the Sonim XP3+ 5G by riddlesdumbapps. Not connected with Sonim Technologies.</p></div><nav aria-label="Footer"><a href="{p:install}">How to upgrade</a><a href="{p:forum}">Forum</a><a href="{p:support}">Buy me a coffee</a><a href="{p:privacy}">Privacy</a><a href="{p:why-xp3}">Why the Sonim XP3+ 5G</a><a href="{p:about}">Licences and source</a><a href="{p:keypad}">Keypad version</a></nav></div></footer>'''
 
 def t9more(a):
     if not a.get('t9more'): return ''
@@ -199,7 +201,8 @@ def t9():
 <section class="v" id="forum"><h1>Forum</h1><p class="l">Get help, suggest ideas and chat with other XP3+ owners.</p><a data-link="forum" data-path="/c/troubleshooting">Troubleshooting</a><a data-link="forum" data-path="/c/suggestions">Suggestions</a><a data-link="forum" data-path="/c/general">General chat</a><p>Writing is easier on a computer. The forum is on this same website there.</p><a href="#home">All apps</a></section>
 <section class="v" id="privacy"><h1>Private by design</h1><p class="l">What you write down stays on this phone. No T9Tools account, no ads, no tracking.</p><ul><li>Launchpad, To-Do, Weigh-In, Pocketbook and the games can’t go online.</li><li>Sidekick sends your questions to the web.</li><li>Meal photos go to Google, only if you set that up.</li><li>Tapedeck looks up covers when you ask.</li><li>Pigeon uses Signal.</li></ul><a href="#home">All apps</a></section>
 <section class="v" id="coffee"><h1>Buy me a coffee</h1><p class="l">T9Tools is free, with no ads. A coffee helps pay for the next app.</p><a data-link="coffee">Open the coffee page</a><p>It’s easier to pay on a computer or tablet. The link is on this same website there.</p><a href="#home">All apps</a></section>''')
-    home=f'<section id="home"><h1>T9Tools</h1><p class="l">A new home screen and ten apps for this phone. Free, no ads, all buttons.</p><p class="hint">Press a number, or use the arrows and OK.</p><nav>{rows}<a class="go" href="#get" data-k="#"><i>#</i><span>How to upgrade</span></a></nav><a href="#forum">Forum</a><a href="#privacy">Privacy</a><a href="#coffee">Buy me a coffee</a><a href="../?full=1" id="full">Full website</a><p class="fine">By riddlesdumbapps. Not connected with Sonim Technologies.</p></section>'
+    L.append(whyphone.T9)
+    home=f'<section id="home"><h1>T9Tools</h1><p class="l">A new home screen and ten apps for this phone. Free, no ads, all buttons.</p><p class="hint">Press a number, or use the arrows and OK.</p><nav>{rows}<a class="go" href="#get" data-k="#"><i>#</i><span>How to upgrade</span></a></nav><a href="#forum">Forum</a><a href="#privacy">Privacy</a><a href="#why-xp3">Why this phone</a><a href="#coffee">Buy me a coffee</a><a href="../?full=1" id="full">Full website</a><p class="fine">By riddlesdumbapps. Not connected with Sonim Technologies.</p></section>'
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>T9Tools keypad version</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="../img/icon-launchpad.png"><link rel="stylesheet" href="t9.css"></head><body>{"".join(L)}{home}<script src="../static/config.js"></script><script src="t9.js"></script></body></html>'''
 
 def main():
@@ -227,7 +230,7 @@ def main():
     open('docs/.nojekyll','w').close()
     open('docs/t9/index.html','w').write(t9())
     detect=open('detect.js').read()
-    link=lambda s:re.sub(r'\{p:([a-z-]+)\}',lambda m:'t9/?keypad=1' if m[1]=='keypad' else m[1]+'.html',s)
+    link=lambda s:re.sub(r'\{p:([a-z0-9-]+)\}',lambda m:'t9/?keypad=1' if m[1]=='keypad' else m[1]+'.html',s)
     for k,(t,d,b) in pages.items():
         nav=NAV.replace('{p:%s}">'%('apps' if k in BY and k!='launchpad' else k),'{p:%s}" aria-current="page">'%('apps' if k in BY and k!='launchpad' else k))
         open(f'docs/{k}.html','w').write(link(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>{detect}</script><title>{E(t)}</title><meta name="description" content="{E(d)}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffc91f"><link rel="icon" href="img/icon-launchpad.png"><link rel="preload" href="static/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="static/site.css"></head><body>{nav}<main id="main">{b}</main>{FOOT}<script src="static/config.js"></script><script src="static/site.js"></script></body></html>'))
@@ -235,7 +238,7 @@ def main():
     shutil.copytree('docs','preview')
     f='preview/t9/index.html';x=open(f).read();open(f,'w').write(x.replace('../?full=1','../index.html?full=1'))
     for k in pages: os.remove(f'preview/{k}.html')
-    hl=lambda s:re.sub(r'\{p:([a-z-]+)\}',lambda m:'#home' if m[1]=='index' else '#'+m[1],s)
+    hl=lambda s:re.sub(r'\{p:([a-z0-9-]+)\}',lambda m:'#home' if m[1]=='index' else '#'+m[1],s)
     views=''.join(f'<div class="view" data-view="{"home" if k=="index" else k}"{"" if k=="index" else " hidden"}>{b}</div>' for k,(t,d,b) in pages.items())
     kp='<div class="view" data-view="keypad" hidden><section class="phead"><div class="in"><h1>The keypad version</h1><p class="lead">Your XP3+ 5G gets this by itself. Click inside, then use the arrows, Enter and number keys.</p></div></section><section class="kp"><iframe title="Keypad version" data-src="t9/index.html" width="320" height="569"></iframe></section></div>'
     open('preview/index.html','w').write(hl(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>T9Tools website</title><meta name="claude:search" content="Website for T9Tools, a set of free keypad apps for the Sonim XP3+ 5G flip phone. Visitors press keys on a drawn flip phone to see each app, read how to install them, and look at the Launchpad home screen in five looks. Bold yellow, white and black. Also called a landing page or product site."><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="static/site.css"></head><body data-preview>{NAV}<main id="main">{views}{kp}</main>{FOOT}<script src="static/config.js"></script><script src="static/site.js"></script></body></html>'))

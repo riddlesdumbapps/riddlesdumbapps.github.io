@@ -76,7 +76,7 @@ if(films.length){
 /* Private preview only: all pages live in one document */
 if(document.body.hasAttribute('data-preview')){
   const views=$$('.view'),go=()=>{const id=location.hash.slice(1)||'home',v=views.find(x=>x.dataset.view===id);if(!v)return;views.forEach(x=>x.hidden=x!==v);const f=$('iframe',v);if(f&&!f.src)f.src=f.dataset.src;
-    const nav={launchpad:id,apps:id,install:id,support:id}[id]||(['home','about','privacy','forum','keypad'].includes(id)?'':'apps');
+    const nav={launchpad:id,apps:id,install:id,support:id}[id]||(['home','about','privacy','why-xp3','forum','keypad'].includes(id)?'':'apps');
     $$('.bar nav a').forEach(a=>a.getAttribute('href')==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
   addEventListener('hashchange',go);go();
 }
