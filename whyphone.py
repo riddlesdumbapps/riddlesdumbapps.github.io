@@ -25,7 +25,7 @@ def page(still,lid,fig,cta):
     return f'''<section class="ahero wx"><div class="in"><div><h1>Why the Sonim XP3+ 5G</h1>
 <p class="lead">Thinking about a dumbphone, but not sure which one? This is the one we carry, and we think it’s the best choice in North America. It’s a tough flip phone with real buttons, a big battery, 5G and room for the few apps you’ll miss.</p>
 <p class="act"><a class="btn" href="#buying" data-jump>What to know before you buy</a></p></div>
-<div class="stage">{lid("tapedeck-hifi-side","Tapedeck playing music","left")}{still("launchpad-aurora","The Sonim XP3+ 5G with the Launchpad home screen","front")}{lid("pigeon-chat","A chat in Pigeon","right")}</div></div></section>
+<div class="stage">{lid("tapedeck-hifi-side","Tapedeck playing music","left")}{still("launchpad-aurora","The Sonim XP3+ 5G with the Launchpad home screen")}{lid("pigeon-chat","A chat in Pigeon","right")}</div></div></section>
 <section class="wfacts"><div class="in">{facts}</div></section>
 <section class="wcost"><div class="in"><div class="wtext"><h2>Less than a third of the price of a flagship</h2><p>Bought new, the XP3+ 5G costs about 20 to 30 percent of what a top smartphone does. That’s true in both countries.</p></div>
 <div class="two">{bars("United States, US dollars",US)}{bars("Canada, Canadian dollars",CA)}</div><p class="fine">Full prices for a new phone, before tax, checked {CHECKED}. The US prices are from Verizon ($259.99), T-Mobile ($269.99) and AT&amp;T ($374.99), and carriers may ask for a plan. The Canadian price is from Bell. WhistleOut lists it for less at Koodo and SaskTel. Prices change, so check before you buy.</p></div></section>
