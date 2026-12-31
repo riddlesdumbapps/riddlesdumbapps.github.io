@@ -63,10 +63,20 @@ if(os){
   const u=navigator.userAgent;pick(/Mac/.test(u)&&!/iPhone|iPad/.test(u)?'mac':/Linux|X11/.test(u)&&!/Android/.test(u)?'lin':'win');
 }
 
+/* Moving pictures: they play while they can be seen, unless the visitor has asked for less motion or less data */
+const films=$$('.film');
+if(films.length){
+  const b=$('.pausefilm'),still=matchMedia('(prefers-reduced-motion:reduce)'),seen=new Set();let on=!still.matches&&!(navigator.connection&&navigator.connection.saveData);
+  const act=()=>{b.textContent=on?'Pause':'Play';b.setAttribute('aria-label',on?'Pause the moving pictures':'Play the moving pictures');films.forEach(v=>{if(on&&seen.has(v)){if(!v.dataset.ready){v.dataset.ready=1;$$('source',v).forEach(s=>s.src=s.dataset.src);v.load()}const p=v.play();p&&p.catch(()=>{})}else v.pause()})};
+  films.forEach(v=>v.addEventListener('playing',()=>v.classList.add('on')));
+  const io=new IntersectionObserver(l=>{l.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));act()},{threshold:.2});films.forEach(v=>io.observe(v));
+  b.hidden=false;act();b.onclick=()=>{on=!on;act()};still.addEventListener('change',()=>{on=!still.matches;act()});
+}
+
 /* Private preview only: all pages live in one document */
 if(document.body.hasAttribute('data-preview')){
   const views=$$('.view'),go=()=>{const id=location.hash.slice(1)||'home',v=views.find(x=>x.dataset.view===id);if(!v)return;views.forEach(x=>x.hidden=x!==v);const f=$('iframe',v);if(f&&!f.src)f.src=f.dataset.src;
-    const nav={launchpad:id,apps:id,install:id,support:id}[id]||(['home','about','keypad'].includes(id)?'':'apps');
+    const nav={launchpad:id,apps:id,install:id,support:id}[id]||(['home','about','privacy','forum','keypad'].includes(id)?'':'apps');
     $$('.bar nav a').forEach(a=>a.getAttribute('href')==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
   addEventListener('hashchange',go);go();
 }

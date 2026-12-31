@@ -40,7 +40,7 @@ dict(id='sidekick',key='3',name='Sidekick',tag='Ask anything',ver='1.7',screen='
 dict(id='tapedeck',key='4',name='Tapedeck',tag='Music',ver='0.4.1',screen='tapedeck-mid0',
  line='Meet Cassette Flow, a beautiful way through your albums that you’ll only find in Tapedeck.',
  intro='The XP3+ 5G’s tall screen is almost the shape of a cassette standing on end, and Tapedeck makes the most of it. Press left or right and your albums glide past in 3D. Press OK to take a tape out, read the song names on the shell and press play.',
- feats=[('Cassette Flow','Every album is a cassette in its own cover, lit and turning as it slides by. Left and right move one tape, and number keys jump to a letter.'),
+ feats=[('Cassette Flow','Every album is a cassette in its own cover, lit and turning as it slides by. Left and right move one tape, and number keys jump to a letter. The moving pictures on this page are recordings of the app itself.'),
   ('Shaped like your screen','A cassette case is tall and narrow, and so is the display. The cover you’re on stands in the middle, with the next tapes waiting on each side.'),
   ('Turn the tape over','Side A and Side B split the album in two. Flipping to look never stops the music.'),
   ('Missing cover? It will look','Press the star key and Tapedeck searches free cover art libraries, then asks before it saves one.'),

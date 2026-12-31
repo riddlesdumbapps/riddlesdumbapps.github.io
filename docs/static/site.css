@@ -151,3 +151,6 @@ footer{background:var(--ink);color:#fff;padding-block:44px}footer .in{display:fl
 .note .star{grid-column:1/-1;margin:0;padding-top:20px;border-top:1px solid currentColor;max-width:none;font-size:16px}
 .ahero .disc{border-left:4px solid currentColor;padding-left:14px;font-weight:600;max-width:46ch}
 .safe .rows{margin-top:36px}.safe .src{margin:32px 0 0}.safe .upd{margin-top:36px;padding:24px 28px;background:var(--sun);max-width:none}.safe .upd p{margin:8px 0 0;max-width:75ch}
+.lid .film,.still .film{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;object-fit:cover;border-radius:.3em}.film.on{opacity:1!important}
+.ahero .stage{position:relative}.pausefilm{position:absolute;left:0;bottom:calc(clamp(30px,4vw,56px) + 16px);z-index:3;font-size:16px;line-height:1;font-weight:600;font-family:inherit;color:#fff;background:#0b0418b8;border:2px solid #fff;border-radius:99px;padding:12px 20px;cursor:pointer}.pausefilm:hover{background:#fff;color:#1a0b38}
+@media(max-width:760px){.pausefilm{left:auto;right:0;bottom:auto;top:-52px}}

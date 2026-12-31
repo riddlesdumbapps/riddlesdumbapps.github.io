@@ -10,8 +10,11 @@ BY={a['id']:a for a in APPS}
 LETTERS={'1':'','2':'ABC','3':'DEF','4':'GHI','5':'JKL','6':'MNO','7':'PQRS','8':'TUV','9':'WXYZ','*':'','0':'+','#':''}
 KEYNAME={'*':'star','#':'pound'}
 SZ={}
+# Recordings of the real app, laid over the picture they start and end on. static/site.js plays them; the picture stays if it can't.
+FILMS={'tapedeck-mid0':'flow','tapedeck-hifi-shelf':'flow-hifi','tapedeck-day-shelf':'flow-day'};FILMING=False
+def film(n): return f'<video class="film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="480" height="854"><source data-src="img/{FILMS[n]}.mp4" type="video/mp4"><source data-src="img/{FILMS[n]}.webm" type="video/webm"></video>' if n in FILMS else ''
 def shot(n,alt,cls='',lazy=True):
-    w,h=SZ[n];return f'<img class="{cls}" src="img/{n}.webp" width="{w}" height="{h}" alt="{E(alt)}"{" loading=lazy" if lazy else ""} decoding="async">'
+    w,h=SZ[n];return f'<img class="{cls}" src="img/{n}.webp" width="{w}" height="{h}" alt="{E(alt)}"{" loading=lazy" if lazy else ""} decoding="async">'+(film(n) if FILMING else "")
 def icon(a,s=56):
     e='svg' if a['id']=='pigeon' else 'png';return f'<img class="ic" src="img/icon-{a["id"]}.{e}" width="{s}" height="{s}" alt="">'
 def lid(n,alt,cls='',lazy=True): return f'<span class="lid {cls}"><span class="top"><span class="face"><i class="ear"></i><em aria-hidden="true">T9Tools</em></span><span class="glass">{shot(n,alt,"scr",lazy)}</span></span><i class="neck"></i></span>'
@@ -93,19 +96,21 @@ def launchpad():
 <section class="lpkeys"><div class="in"><h2>The keys</h2><dl>{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a,b in keys)}</dl><p>You choose the softkeys and quick launch keys the first time you open Launchpad, and can change them in its settings. Pick what the PTT button opens there too, then choose <b>Launchpad PTT</b> under <b>Programmable keys</b> in the phone’s settings. Launchpad can back up your whole setup to a file, too.</p><p class="act">{cta("Put it on my phone")}</p></div></section></div>'''
 
 def app(a):
-    s=a['screens'];hero=(s*3)[:3]
+    global FILMING
+    s=a['screens'];hero=(s*3)[:3];FILMING=a['id']=='tapedeck'
     stage=lid(*hero[1],'left',False)+still(*hero[0])+lid(*hero[2],'right',False)
     feats=''.join(f'<div><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t,d in a['feats'])
     note=''.join(f'<li>{E(n)}</li>' for n in a['notes'])
     star=f'<p class="star">* {E(a["star"])}</p>' if a.get('star') else ''
+    figs=''.join(fig(n,c) for n,c in s);pause='<button type="button" class="pausefilm" hidden>Pause</button>' if FILMING else '';FILMING=False
     disc=f'<p class="disc">{E(a["disc"])}</p>' if a.get('disc') else ''
     safe=''
     if a.get('safe'):
         safe=f'<section class="feat safe"><div class="in"><h2>Privacy and security</h2><div class="rows">'+''.join(f'<div><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t,d in a['safe'])+f'</div><p class="src">Want to check for yourself? <a data-link="{a["id"]}Source">Read the source code</a></p><div class="upd"><h3>Keep it up to date</h3><p>{E(a["update"])}</p></div></div></section>'
     early='<p class="early">Early version</p>' if a.get('early') else ''
-    return f'''<div class="app {'game ' if a.get('game') else ''}a-{a['id']}"><section class="ahero"><div class="in"><div class="say">{icon(a,72)}<h1>{a['name']}</h1>{early}<p class="lead">{E(a['line'])}</p><p>{E(a['intro'])}</p>{disc}<p class="act">{cta("Get it with the kit" if not a.get("early") else "How to get it")}</p></div><div class="stage">{stage}</div></div></section>
+    return f'''<div class="app {'game ' if a.get('game') else ''}a-{a['id']}"><section class="ahero"><div class="in"><div class="say">{icon(a,72)}<h1>{a['name']}</h1>{early}<p class="lead">{E(a['line'])}</p><p>{E(a['intro'])}</p>{disc}<p class="act">{cta("Get it with the kit" if not a.get("early") else "How to get it")}</p></div><div class="stage">{stage}{pause}</div></div></section>
 <section class="feat"><div class="in"><div class="rows">{feats}</div></div></section>
-<section class="shots"><div class="in"><h2>On the phone</h2><div class="strip large" style="--n:{4 if len(s) in (4,7) else 3}">{''.join(fig(n,c) for n,c in s)}</div></div></section>{safe}
+<section class="shots"><div class="in"><h2>On the phone</h2><div class="strip large" style="--n:{4 if len(s) in (4,7) else 3}">{figs}</div></div></section>{safe}
 <section class="note"><div class="in"><div><h2>Good to know</h2><ul>{note}<li>These pictures show version {a['ver']}, with made-up sample data.</li></ul></div><div><h2>Try another key</h2>{nextapps(a)}</div>{star}</div></section></div>'''
 
 def apps():
@@ -216,6 +221,7 @@ def main():
     for f in os.listdir('icons'): shutil.copy('icons/'+f,'docs/img/icon-'+f)
     for f,_,_ in PAPERS:
         m=Image.open(f'papers/paper_{f}.webp').convert('RGB');m.save(f'docs/img/paper-{f}.webp',quality=80);m.resize((150,267),Image.LANCZOS).save(f'docs/img/paper-{f}-s.webp',quality=80)
+    for f in os.listdir('films'): shutil.copy('films/'+f,'docs/img/'+f)
     shutil.copytree('static','docs/static');
     for f in ('t9.css','t9.js'): shutil.copy('t9/'+f,'docs/t9/'+f)
     open('docs/.nojekyll','w').close()

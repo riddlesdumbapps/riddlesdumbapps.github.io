@@ -18,3 +18,5 @@ Pictures of Weigh-In, To-Do, Nutrition Buddy, Pocketbook and Sidekick come from 
 - Never upload signing keys.
 
 The home page phone: markup in `phone()` in `build.py`, what each key does in `static/site.js`, the drawing in `static/site.css`. Its shape follows Sonim's own pictures of the XP3plus 5G; no Sonim logo or picture is used.
+
+The Tapedeck page has moving pictures: `films/` holds recordings of the real app (MP4 and WebM), named in `FILMS` in `build.py`. Each starts and ends on the picture it covers, so replace both together. How to record new ones: `picture-tools/tapedeck-film/` in the project files.
