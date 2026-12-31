@@ -18,7 +18,7 @@ def bars(title,rows):
     return f'<div class="bars"><h3>{title}</h3><dl>'+''.join(f'<div{" class=us" if i==0 else ""}><dt>{n}</dt><dd><i style="--v:{v/top:.3f}"></i><b>{t}</b></dd></div>' for i,(n,t,v) in enumerate(rows))+'</dl></div>'
 
 def page(still,lid,fig,cta):
-    facts=''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a,b in [('5G','on the big networks in Canada and the United States'),('3,000 mAh','battery, up to 30 hours of talk'),('IP68','water and dust protection'),('4 GB','of memory, plus 32&nbsp;GB of built-in storage'),('Up to 512&nbsp;GB','more with a microSD card'),('3 years','of warranty from Sonim')])
+    facts=''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a,b in [('5G','on the big networks in Canada and the United States'),('3,000 mAh','battery, up to 30 hours of talk'),('IP68','water and dust protection, plus <strong>MIL&#8209;STD&#8209;810H</strong> military-standard toughness'),('4 GB','of memory, plus 32&nbsp;GB of built-in storage'),('Up to 512&nbsp;GB','more with a microSD card'),('3 years','of warranty from Sonim')])
     net='';
     for c,n,g,b in NET: net+=(f'<tr><th colspan="3" scope="colgroup">{c}</th></tr>' if c else '')+f'<tr><td>{E(n)}</td><td>{g}</td><td>{b}</td></tr>'
     src=''.join(f'<li><a href="{u}">{E(t)}</a></li>' for t,u in SRC)
