@@ -1,3 +1,11 @@
+# This site has moved to https://t9tools.github.io
+
+Its source is now in https://github.com/t9tools/t9tools.github.io (folder `source/`). Change it there.
+
+This repository stays so that old links keep working: every page in `docs/` forwards to the same page at the new address, and the pictures and `T9Tools.apk` are still served. Don't run `build.py` here, because it would replace the forwards. `forward.py` made them.
+
+The notes below are from before the move.
+
 # T9Tools website
 
 - `docs/` is the finished site. GitHub Pages serves it (Settings, Pages, branch main, folder /docs). Any plain web host works too.
