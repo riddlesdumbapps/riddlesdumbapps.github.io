@@ -28,10 +28,10 @@ def keypad(live):
     SUB={'1':svg('M18.5 6a5.5 5.5 0 0 0-4.4 8.8H9.9A5.5 5.5 0 1 0 5.5 17h13a5.5 5.5 0 0 0 0-11zm-13 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zm13 0a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z'),'*':svg('M18 9h-1V7A5 5 0 0 0 7 7v2H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1zM9 7a3 3 0 0 1 6 0v2H9z'),'#':svg('M12 3 4 12h4v7h8v-7h4zm0 3 3.6 4H14v7h-4v-7H8.4z')}
     keys=''
     for k in '123456789*0#':
-        nm=next((x['name'] for x in APPS if x['key']==k),'Get the starter kit')
+        nm=next((x['name'] for x in APPS if x['key']==k),'Get T9Tools')
         keys+=key(k,f'Key {KEYNAME.get(k,k)}: {nm}',f'<b>{k}</b>{SUB.get(k) or f'<small>{LETTERS[k]}</small>'}','k')
     return f'''<div class="edge">{key("ptt","Push-to-talk key: Sidekick","","ptt")}{key("volup","Volume up","","vu")}{key("voldn","Volume down","","vd")}{key("sos","Emergency key","","sos")}</div>''',f'''<div class="base"><div class="well"><div class="ctl"><div class="sks">{key("left","Left softkey","<i></i>","sk s1")}{key("mid","Middle softkey","<i></i>","sk s2")}{key("right","Right softkey","<i></i>","sk s3")}</div>
-{key("spk","Speaker key: key sounds on or off",svg("M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"),"fn spk")}{key("call","Call key: get the starter kit",svg(HANG),"fn call")}
+{key("spk","Speaker key: key sounds on or off",svg("M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"),"fn spk")}{key("call","Call key: get T9Tools",svg(HANG),"fn call")}
 <div class="pad">{key("up","Up","","au")}{key("lt","Left","","al")}{key("ok","OK","OK","ok")}{key("rt","Right","","ar")}{key("down","Down","","ad")}</div>
 {key("back","Back key",svg("M9 5v4h6a5 5 0 0 1 0 10H8v-2.4h7a2.6 2.6 0 0 0 0-5.2H9v4L3 10.2z"),"fn back")}{key("end","End key: back to the home screen",svg(HANG),"fn end")}</div><div class="keys">{keys}</div></div><i class="grille"></i></div>'''
 def still(n,alt,cls=''):
@@ -41,7 +41,7 @@ LOOKPICS=[('launchpad-aurora','The Modern look'),('launchpad-notes','Notificatio
 def phone():
     """The phone at the top of the home page. Every key works: static/site.js holds what they do."""
     data=[dict(k=a['key'],id=a['id'],name=a['name'],line=a['line'],href='{p:%s}'%a['id'],pics=LOOKPICS if a['id']=='launchpad' else a['screens']) for a in APPS]
-    data.append(dict(k='#',id='install',name='Get the starter kit',line='Three steps and a USB cable put the apps on your phone.',href='{p:install}',pics=[]))
+    data.append(dict(k='#',id='install',name='Get T9Tools',line='One button and a USB cable. No computer needed.',href='{p:install}',pics=[]))
     tiles=''.join(f'<span class="t{" lit" if a["key"]=="5" else ""}" data-app="{i}">{icon(a,56)}<b>{E(a["name"].replace("Nutrition Buddy","Nutrition").replace("Dumb Mining","Mining"))}</b></span>' for i,a in enumerate(APPS[:9]))
     edge,base=keypad(True)
     return f'''<div class="phone" id="phone" tabindex="-1" role="group" aria-label="A flip phone you can try. Every key works.">
@@ -60,7 +60,7 @@ def home():
     for k in '123456789*0#':
         a=next((x for x in APPS if x['key']==k),None)
         if a: grid+=f'<a class="cap" href="{{p:{a["id"]}}}"><i>{k}</i>{icon(a,60)}<b>{a["name"]}</b><span>{E(a["line"])}</span></a>'
-        else: grid+='<a class="cap go" href="{p:install}"><i>#</i><b>Get the starter kit</b><span>One free download puts the apps on the phone for you.</span></a>'
+        else: grid+='<a class="cap go" href="{p:install}"><i>#</i><b>Get T9Tools</b><span>One button on this site puts it on your phone.</span></a>'
     return f'''<section class="hero"><div class="in"><div class="say"><h1>Upgrade your Sonim XP3+ 5G with T9Tools</h1>
 <p class="lead">A new home screen and ten apps made for real buttons. They’re free, with no ads, and fully optimized to take advantage of every key.</p>
 <p class="act">{cta()}<a class="btn line" href="{{p:launchpad}}">Meet Launchpad</a></p>
@@ -74,7 +74,7 @@ def home():
 <div><h3>Private by design</h3><p>Your lists, meals, weight and spending are saved on your phone, not uploaded to a cloud. There’s no T9Tools account, no ads and no tracking. Sidekick’s questions and optional meal photos do go online, and the apps tell you before you start. <a href="{{p:privacy}}">See what each app can use</a></p></div>
 <div><h3>You can change your mind</h3><p>Nothing on the phone is erased. Your old home screen is still there, one setting away.</p></div>
 </div><div class="strip large" style="--n:3">{fig("pocketbook-report","Pocketbook")}{fig("sidekick-answer","Sidekick")}{fig("tapedeck-hifi-side","Tapedeck")}{fig("to-do-list","To-Do")}{fig("weigh-in-main","Weigh-In")}{fig("dumb-snake-play","Dumb Snake")}</div></div></section>
-<section class="steps"><div class="in"><h2>The upgrade takes a computer and a USB cable</h2><ol><li><b>Turn on USB debugging</b><span>It’s a switch in the phone’s settings. We show you where.</span></li><li><b>Run the starter kit</b><span>Download it to a Windows, Mac or Ubuntu computer and open it.</span></li><li><b>Plug in and press Allow</b><span>The kit installs the apps, then Launchpad says hello.</span></li></ol><p class="act">{cta("Show me each step")}</p></div></section>'''
+<section class="steps"><div class="in"><h2>The upgrade takes one button and a USB cable</h2><ol><li><b>Turn on USB debugging</b><span>It’s a switch in the phone’s settings. We show you where.</span></li><li><b>Plug in and press Install</b><span>Use Chrome on an Android phone or tablet, or on a computer.</span></li><li><b>Choose your apps</b><span>T9Tools opens on the phone and installs them from there.</span></li></ol><p class="act">{cta("Show me each step")}</p></div></section>'''
 
 THEMES=[('modern','Modern','launchpad-aurora','Colours taken from your wallpaper, with frosted glass behind the icons.'),('minimal','Minimal','launchpad-minimal','Black on white. Nothing else.'),('dark','Dark','launchpad-dark','White on black, easy on the eyes at night.'),('nostalgic','Nostalgic','launchpad-nostalgic','The green screen you had in 2001, blocky letters and all.'),('oldpc','Old PC','launchpad-oldpc','Blue skies, green hills and folders that open like windows.')]
 PAPERS=[('ridge','Misty ridges','misty'),('dunes','Dunes','desert'),('aurora','Aurora','aurora'),('moonlight','Moonlight','moon'),('silk','Silk','silk'),('pines','Pines','pines'),('paper','Paper waves','waves'),('nebula','Nebula','nebula'),('citrus','Citrus','amber'),('eclipse','Eclipse','eclipse')]
@@ -120,7 +120,9 @@ def apps():
 
 def install():
     k=lambda t:f'<kbd>{t}</kbd>'
-    return f'''<section class="phead"><div class="in"><h1>How to upgrade your Sonim XP3+ 5G</h1><p class="lead">You need the phone, a computer with internet and a USB cable that carries data. The starter kit does the rest.</p></div></section>
+    return f'''<section class="phead"><div class="in"><h1>How to upgrade your Sonim XP3+ 5G</h1><p class="lead">You need the phone, a USB cable that carries data, and an Android phone, a tablet or a computer to plug it into.</p></div></section>
+<section class="easy"><div class="in"><h2>The easy way: one button</h2><p>Plug in the phone and press <b>Install T9Tools</b>. Then choose your apps on the phone itself, and get their updates there too. There’s nothing to download or unzip, and you don’t need a computer.</p><p class="act"><a class="btn" href="{{p:get}}">Install with one button</a></p><p>It needs Chrome on Android, or Chrome or Edge on a computer. iPhones and iPads can’t do it.</p></div></section>
+<section class="kithead"><div class="in"><h2>Or use the starter kit</h2><p>It puts every app on at once from a Windows, Mac or Ubuntu computer.</p></div></section>
 <section class="how"><div class="in"><ol class="big">
 <li><h2>Turn on USB debugging</h2><p>This lets your computer put apps on the phone. You’ll turn it off again at the end.</p><ol><li>On the phone, open <b>Settings</b>, go down to <b>About phone</b> and press {k("OK")}.</li><li>Go down to <b>Build number</b> and press {k("OK")} seven times. Type your PIN if it asks. The phone says you’re now a developer.</li><li>Press {k("Back")}. Open <b>System</b>, then <b>Developer options</b>.</li><li>Go down to <b>USB debugging</b>, press {k("OK")} and say yes.</li></ol>
 <details><summary>I can’t find Developer options</summary><p>On the home screen, dial {k("*#*#0701#*#*")} and choose <b>Open diag property</b>, then try the steps again. Other XP3+ 5G owners report that this works. If a workplace manages your phone, it may be switched off on purpose, so ask them first.</p></details></li>
@@ -143,11 +145,11 @@ def get():
 <section class="how"><div class="in"><ol class="big">
 <li><h2>Turn on USB debugging</h2><p>This lets the button put T9Tools on the phone. You’ll turn it off again at the end.</p><ol><li>On the phone, open <b>Settings</b>, go down to <b>About phone</b> and press {k("OK")}.</li><li>Go down to <b>Build number</b> and press {k("OK")} seven times. Type your PIN if it asks.</li><li>Press {k("Back")}. Open <b>System</b>, then <b>Developer options</b>.</li><li>Go down to <b>USB debugging</b>, press {k("OK")} and say yes.</li></ol>
 <details><summary>I can’t find Developer options</summary><p>On the home screen, dial {k("*#*#0701#*#*")} and choose <b>Open diag property</b>, then try the steps again. Other XP3+ 5G owners report that this works. If a workplace manages your phone, ask them first.</p></details></li>
-<li><h2>Plug in the phone and press the button</h2><p>Use Chrome or Edge on a computer, and a USB cable that carries data. An Android smartphone with Chrome may work too.</p>
+<li><h2>Plug in the phone and press the button</h2><p>Use Chrome on an Android phone or tablet, or Chrome or Edge on a computer. The USB cable must carry data. From a phone or tablet, that’s usually a USB-C to USB-C cable.</p>
 <div class="usb" id="usb" data-apk="T9Tools.apk" data-sha="{sha}"><button type="button" class="btn" id="usbgo">Install T9Tools</button><progress max="1" value="0" hidden aria-label="Progress"></progress><div id="usbsay" role="status"><b>Ready when the phone is plugged in</b><p>Your browser shows a list. Choose the Sonim, then Connect.</p></div><noscript>This button needs JavaScript.</noscript></div></li>
 <li><h2>Choose your apps on the phone</h2><ol><li>T9Tools opens on the phone. Go online, over Wi-Fi if you can, and choose <b>Install all, or choose</b>.</li><li>Choose <b>Install all T9Tools apps</b> for the full set, about 180 MB. Or tick the ones you want with {k("OK")} and press <b>Install</b>.</li><li>The phone asks about each app. Use the arrows to reach <b>Install</b> and press {k("OK")}.</li><li>If you chose Launchpad, T9Tools offers to open it at the end. Choose <b>Set up</b> there to make it your home screen.</li><li>Turn <b>USB debugging</b> off again, in the same place as step 1.</li></ol></li></ol>
 <div class="side">{still("launchpad-plain","A Sonim XP3+ 5G with Launchpad’s home screen, ready to use")}<p>This is what you’re heading for.</p></div></div></section>
-<section class="help"><div class="in"><div><h2>If the phone isn’t in the list</h2><ul><li>Check that USB debugging is on, and open the phone.</li><li>Try another cable. Many only charge.</li><li>Use a USB port on the computer itself, not a hub.</li><li>If the phone asks what USB is for, choose <b>File transfer</b>.</li><li>On Windows, open Settings, Windows Update, Advanced options, Optional updates, and install anything about Android, ADB or Sonim.</li><li>Still stuck? <a href="{{p:forum}}">Ask in the forum</a>, or use <a href="{{p:install}}">the starter kit</a>.</li></ul></div>
+<section class="help"><div class="in"><div><h2>If the phone isn’t in the list</h2><ul><li>Check that USB debugging is on, and open the phone.</li><li>Try another cable. Many only charge.</li><li>On a computer, use a USB port on the computer itself, not a hub.</li><li>If the phone asks what USB is for, choose <b>File transfer</b>.</li><li>On Windows, open Settings, Windows Update, Advanced options, Optional updates, and install anything about Android, ADB or Sonim.</li><li>Still stuck? <a href="{{p:forum}}">Ask in the forum</a>, or use <a href="{{p:install}}">the starter kit</a>.</li></ul></div>
 <div><h2>Why a cable?</h2><ul><li>The XP3+ 5G refuses apps downloaded in its own browser, so the first one has to come over USB.</li><li>The button installs T9Tools, lets it install other apps, and opens it. It changes nothing else and reads only the phone’s make and model.</li><li>Nothing about your phone is sent to us. Your browser keeps a key so the phone can recognize it. Clearing this site’s data removes it.</li><li>T9Tools is open source and only installs files signed by their makers.</li></ul></div></div></section>'''
 
 def support():
@@ -211,9 +213,9 @@ def t9():
     rows=''.join(f'<a href="#{a["id"]}" data-k="{a["key"]}"><i>{a["key"]}</i><span>{a["name"]}<small>{E(a["tag"])}</small></span></a>' for a in APPS)
     for a in APPS:
         L.append(f'<section class="v" id="{a["id"]}"><h1>{a["name"]}</h1><p class="l">{E(a["line"])}</p><img src="../img/t9-{a["id"]}.webp" width="{T9W}" height="{T9H}" alt="" loading="lazy"><ul>{"".join(f"<li>{E(x)}</li>" for x in a["short"])}</ul>{t9more(a)}<a href="#get">How to get it</a><a href="#home">All apps</a></section>')
-    L.append('''<section class="v" id="get"><h1>Get T9Tools</h1><p class="l">You need a cable once. After that, this phone gets its own apps and updates.</p>
+    L.append('''<section class="v" id="get"><h1>Get T9Tools</h1><p class="l">You need a USB cable and another device once. After that, this phone gets its own apps and updates.</p>
 <h2>1. On this phone</h2><ol><li>Open Settings, then About phone.</li><li>Press OK on Build number seven times.</li><li>Go Back, open System, then Developer options.</li><li>Turn on USB debugging.</li></ol><a href="#nodev">No Developer options?</a>
-<h2>2. On a computer</h2><ol><li>Open Chrome or Edge and go to:<p class="addr" id="addr">riddlesdumbapps.github.io/get</p></li><li>Plug this phone in with a USB cable that carries data.</li><li>Press Install T9Tools and choose the Sonim.</li><li>On this phone, press Allow.</li></ol><p>An Android smartphone with Chrome may work too.</p>
+<h2>2. On another device</h2><ol><li>Open Chrome on an Android phone or tablet, or on a computer, and go to:<p class="addr" id="addr">riddlesdumbapps.github.io/get</p></li><li>Plug this phone in with a USB cable that carries data.</li><li>Press Install T9Tools and choose the Sonim.</li><li>On this phone, press Allow.</li></ol><p>iPhones and iPads can’t do this.</p>
 <h2>3. Unplug and choose</h2><ol><li>T9Tools opens here. Use Wi-Fi if you can.</li><li>Choose Install all, or choose.</li><li>Choose Install all T9Tools apps, or tick some with OK and press Install.</li><li>Say yes when the phone asks about each app.</li><li>Turn USB debugging off again.</li></ol>
 <h2>4. Use Launchpad</h2><p>T9Tools offers to open it at the end. Choose Set up to make it your home screen. Your old one stays there if you want it back.</p>
 <a href="#stuck">Why a cable?</a><a href="#computer">Every app at once</a><a href="#home">All apps</a></section>

@@ -18,7 +18,7 @@ if(phone){
     if(screen==='home'){tiles.forEach((x,i)=>x.classList.toggle('lit',i===tile));about(tile)}
     if(screen==='all'){rows.forEach((x,i)=>x.classList.toggle('lit',i===row));const r=rows[row];ls.scrollTop=r.offsetTop-ls.clientHeight/2+r.offsetHeight/2;about(row)}
     if(screen==='app'){const p=apps[app].pics;scr.src='img/'+p[pic][0]+'.webp';scr.alt=apps[app].name+': '+p[pic][1];about(app);nm.textContent=apps[app].name+(p.length>1?` · ${pic+1} of ${p.length}`:'');ln.textContent=p[pic][1]+'. '+apps[app].line;const n=p[(pic+1)%p.length];new Image().src='img/'+n[0]+'.webp'}
-    if(screen==='ask'){msg.innerHTML='<b>Upgrade this phone?</b><span>It takes a computer and a USB cable. Press OK and we’ll show you how.</span>';about(by('#'))}
+    if(screen==='ask'){msg.innerHTML='<b>Upgrade this phone?</b><span>It takes one button and a USB cable. Press OK and we’ll show you how.</span>';about(by('#'))}
   };
   const open=(i,p=0)=>{from=screen==='all'?'all':'home';if(!apps[i].pics.length){screen='ask'}else{app=i;pic=p;screen='app'}draw()};
   const home=()=>{screen='home';draw()},turn=d=>{const n=apps[app].pics.length;pic=(pic+d+n)%n;draw()};

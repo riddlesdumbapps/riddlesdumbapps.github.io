@@ -93,5 +93,5 @@ async function run() {
 
 if (!manager) {
   go.hidden = true;
-  show('This browser can’t reach the phone', 'Open this page in Chrome or Edge, on a computer or an Android smartphone. iPhones, Safari and Firefox can’t do it.', 'bad');
+  show('This browser can’t reach the phone', 'Open this page in Chrome on an Android phone or tablet, or in Chrome or Edge on a computer. iPhones, iPads, Safari and Firefox can’t do it.', 'bad');
 } else go.addEventListener('click', run);
