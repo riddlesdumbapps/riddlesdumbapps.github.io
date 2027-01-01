@@ -124,9 +124,9 @@ def app(a):
 <section class="note"><div class="in"><div><h2>Good to know</h2><ul>{note}<li>These pictures show version {a['ver']}, {"in downtown Vancouver" if a.get("beta") else "with made-up sample data"}.</li></ul></div><div><h2>Try another key</h2>{nextapps(a)}</div>{star}</div></section>{news}</div>'''
 
 def apps():
-    r=''.join(f'<a class="arow" href="{{p:{a["id"]}}}">{lid(a["screen"],a["name"])}<span class="t">{icon(a,52)}<b>{a["name"]}</b><span>{E(a["line"]+(" "+a["more"] if a.get("more") else ""))}</span><em>{E(a["tag"])}</em></span></a>' for a in APPS)
-    b=''.join(f'<section class="beta"><div class="in"><div><p class="early">Beta app</p><h2>{icon(a,64)}{a["name"]}</h2><p class="lead">{E(a["line"])}</p><p>It’s new and still being tested. Directions can be wrong, so always follow the road and its signs.</p><p class="act"><a class="btn" href="{{p:{a["id"]}}}">See Atlas</a></p></div><div class="pair">{lid(a["screens"][0][0],a["screens"][0][1])}{lid(a["screens"][1][0],a["screens"][1][1])}</div></div></section>' for a in BETA)
-    return f'<section class="phead"><div class="in"><h1>All eleven apps</h1><p class="lead">Every one is made for a keypad and works without touch. Open any of them for a closer look.</p></div></section>{b}<section class="alist"><div class="in">{r}</div></section>'
+    g=next(i for i,a in enumerate(APPS) if a.get('game'));tiles=APPS[:g]+BETA+APPS[g:];badge=' <i class="bt">Beta</i>'  # betas stand before the games
+    r=''.join(f'<a class="arow" href="{{p:{a["id"]}}}">{lid(a["screen"],a["name"])}<span class="t">{icon(a,52)}<b>{a["name"]}{badge if a.get("beta") else ""}</b><span>{E(a["line"]+(" "+a["more"] if a.get("more") else ""))}</span><em>{E(a["tag"])}</em></span></a>' for a in tiles)
+    return f'<section class="phead"><div class="in"><h1>All twelve apps</h1><p class="lead">Every one is made for a keypad and works without touch. Open any of them for a closer look.</p></div></section><section class="alist"><div class="in">{r}</div></section>'
 
 def install():
     k=lambda t:f'<kbd>{t}</kbd>'
@@ -199,7 +199,7 @@ def about():
 
 def build_pages():
     P={'index':('T9Tools for the Sonim XP3+ 5G','A home screen and ten free apps for the Sonim XP3+ 5G flip phone. Made for real buttons, no touch screen needed.',home()),
-    'apps':('All eleven T9Tools apps','Every T9Tools app for the Sonim XP3+ 5G.',apps()),
+    'apps':('All twelve T9Tools apps','Every T9Tools app for the Sonim XP3+ 5G.',apps()),
     'install':('How to upgrade your Sonim XP3+ 5G','Three steps to put T9Tools on a Sonim XP3+ 5G, with a computer and a USB cable.',install()),
     'get':('Install T9Tools on your Sonim XP3+ 5G','Put the T9Tools app on a Sonim XP3+ 5G from your browser, with a USB cable and one button.',get()),
     'forum':('Forum | T9Tools','Get help, suggest ideas and chat with other Sonim XP3+ 5G owners.',forum()),

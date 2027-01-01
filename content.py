@@ -124,7 +124,7 @@ dict(id='dumb-bricks',key='0',name='Dumb Bricks',tag='Game',ver='1.0.4',game=Tru
  screens=[('dumb-bricks-level19','Level 19'),('dumb-bricks-level12','Level 12'),('dumb-bricks-level1','Level 1'),('dumb-bricks-title','The menu')],
  short=['Left and right move, OK launches.','Twenty levels and falling power-ups.','No internet, no ads.'],notes=['Free and open source under GPL-3.0.']),
 ]
-# Apps people can try before they're finished. They get a page and the banner on the Apps page, but no number key.
+# Apps people can try before they're finished. They get a page and a tile with a Beta label on the Apps page, but no number key.
 BETA=[dict(id='atlas',name='Atlas by T9Tools',tag='Maps',ver='0.1.0',screen='atlas-map',beta=True,
  line='Offline maps and directions, laid out for the keys on your phone.',
  intro='Download the map of your area once. After that the map, search and directions work without internet. Everything is on the softkeys, the arrows and the numbers, so nothing is out of reach.',
