@@ -12,7 +12,7 @@ LETTERS={'1':'','2':'ABC','3':'DEF','4':'GHI','5':'JKL','6':'MNO','7':'PQRS','8'
 KEYNAME={'*':'star','#':'pound'}
 SZ={}
 # Recordings of the real app, laid over the picture they start and end on. static/site.js plays them; the picture stays if it can't.
-FILMS={'tapedeck-mid0':'flow','tapedeck-hifi-shelf':'flow-hifi','tapedeck-day-shelf':'flow-day'};FILMING=False
+FILMS={'tapedeck-mid0':'flow','tapedeck-hifi-shelf':'flow-hifi','tapedeck-day-shelf':'flow-day','tapedeck-mixes':'mixtape'};FILMING=False
 def film(n): return f'<video class="film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="480" height="854"><source data-src="img/{FILMS[n]}.mp4" type="video/mp4"><source data-src="img/{FILMS[n]}.webm" type="video/webm"></video>' if n in FILMS else ''
 def shot(n,alt,cls='',lazy=True):
     w,h=SZ[n];return f'<img class="{cls}" src="img/{n}.webp" width="{w}" height="{h}" alt="{E(alt)}"{" loading=lazy" if lazy else ""} decoding="async">'+(film(n) if FILMING else "")
@@ -103,13 +103,18 @@ def app(a):
     feats=''.join(f'<div><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t,d in a['feats'])
     note=''.join(f'<li>{E(n)}</li>' for n in a['notes'])
     star=f'<p class="star">* {E(a["star"])}</p>' if a.get('star') else ''
-    figs=''.join(fig(n,c) for n,c in s);pause='<button type="button" class="pausefilm" hidden>Pause</button>' if FILMING else '';FILMING=False
+    figs=''.join(fig(n,c) for n,c in s);news=mix=''
+    if a.get('latest'):
+        v,d,l=a['latest'];news=f'<section class="news"><div class="in"><h2>Latest update</h2><div><p><b>Version {v}</b>, {d}</p><ul>'+''.join(f'<li>{E(x)}</li>' for x in l)+'</ul><p>Already have it? Open T9Tools on your phone to get the new version.</p></div></div></section>'
+    if a.get('mix'):
+        h,p,l=a['mix'];mix=f'<section class="mix"><div class="in">{lid("tapedeck-mixes","Mixtapes with handwritten song lists, gliding past in Tapedeck")}<div><h2>{E(h)}</h2><p>{E(p)}</p><dl>'+''.join(f'<div><dt><kbd>{k}</kbd></dt><dd>{E(t)}</dd></div>' for k,t in l)+'</dl></div></div></section>'
+    pause='<button type="button" class="pausefilm" hidden>Pause</button>' if FILMING else '';FILMING=False
     disc=f'<p class="disc">{E(a["disc"])}</p>' if a.get('disc') else ''
     safe=''
     if a.get('safe'):
         safe=f'<section class="feat safe"><div class="in"><h2>Privacy and security</h2><div class="rows">'+''.join(f'<div><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t,d in a['safe'])+f'</div><p class="src">Want to check for yourself? <a data-link="{a["id"]}Source">Read the source code</a></p><div class="upd"><h3>Keep it up to date</h3><p>{E(a["update"])}</p></div></div></section>'
     early='<p class="early">Early version</p>' if a.get('early') else ''
-    return f'''<div class="app {'game ' if a.get('game') else ''}a-{a['id']}"><section class="ahero"><div class="in"><div class="say">{icon(a,72)}<h1>{a['name']}</h1>{early}<p class="lead">{E(a['line'])}</p><p>{E(a['intro'])}</p>{disc}<p class="act">{cta("Get it with the kit" if not a.get("early") else "How to get it")}</p></div><div class="stage">{stage}{pause}</div></div></section>
+    return f'''<div class="app {'game ' if a.get('game') else ''}a-{a['id']}"><section class="ahero"><div class="in"><div class="say">{icon(a,72)}<h1>{a['name']}</h1>{early}<p class="lead">{E(a['line'])}</p><p>{E(a['intro'])}</p>{disc}<p class="act">{cta("Get it on my phone")}</p></div><div class="stage">{stage}{pause}</div></div></section>{news}{mix}
 <section class="feat"><div class="in"><div class="rows">{feats}</div></div></section>
 <section class="shots"><div class="in"><h2>On the phone</h2><div class="strip large" style="--n:{4 if len(s) in (4,7) else 3}">{figs}</div></div></section>{safe}
 <section class="note"><div class="in"><div><h2>Good to know</h2><ul>{note}<li>These pictures show version {a['ver']}, with made-up sample data.</li></ul></div><div><h2>Try another key</h2>{nextapps(a)}</div>{star}</div></section></div>'''
