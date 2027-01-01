@@ -12,6 +12,10 @@ Pictures of Weigh-In, To-Do, Nutrition Buddy, Pocketbook and Sidekick come from 
 ## Keypad version
 `t9/` is for the phone's own browser: one column, big text, plain links. Number keys open apps, arrows move the highlight. `detect.js` (put in every page) sends an XP3+ there: by the model X320 in the browser's name, by asking the browser for the model, or because it is a small Android phone without touch. `?full=1` keeps the full site and is remembered; the footer's Keypad version link clears that.
 
+## The Install T9Tools button (get.html)
+`static/usb.js` talks to the phone over USB from Chrome or Edge. Its source is `usb/index.js`. To rebuild it: `cd usb`, `npm ci`, `npm run build`.
+The app it installs is `apk/T9Tools.apk`. To release a new T9Tools, replace that file and run `python3 build.py`, which also updates the checksum in the page.
+
 ## Before going public
 - Licences: every app is GPL-3.0 except Pigeon (AGPL-3.0). Their source is linked on the licences page; keep those links working.
 - Pigeon stops sending about 90 days after its Signal version; the site says so.

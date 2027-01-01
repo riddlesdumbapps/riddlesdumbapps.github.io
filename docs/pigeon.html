@@ -2,7 +2,7 @@
 (function(){try{var q=location.search,s=null;try{s=localStorage}catch(e){}
 if(/[?&]full=1/.test(q)){s&&s.setItem('t9view','full');return}
 var v=s&&s.getItem('t9view');if(v==='full')return;
-var id=location.pathname.split('/').pop().replace('.html',''),h={install:'get',support:'coffee',index:'home',apps:'home',about:'home','':'home'};
+var id=location.pathname.split('/').pop().replace('.html',''),h={install:'get',get:'get',support:'coffee',index:'home',apps:'home',about:'home','':'home'};
 function go(){location.replace('t9/#'+(h[id]||id))}
 var n=navigator,u=n.userAgent,m=/\bX320\b|XP3900|XP3 ?plus/i;
 if(m.test(u))return go();

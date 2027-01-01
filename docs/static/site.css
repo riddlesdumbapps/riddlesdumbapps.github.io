@@ -24,6 +24,7 @@ a{color:inherit;text-underline-offset:3px}
 .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 24px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
 .btn:hover{background:var(--sel);border-color:var(--sel);color:#fff}.btn.line{background:none;color:var(--ink)}.btn.line:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.btn{font:700 17px Archivo,sans-serif;cursor:pointer}
 .btn.sun{background:var(--sun);color:var(--ink);border-color:var(--sun)}.btn.sun:hover{background:#fff;border-color:#fff}
 .soon{cursor:default}.btn.soon,.btn.soon:hover{background:none;border-style:dashed;color:inherit;border-color:currentColor}a.soon:not(.btn){color:var(--soft)}
 /* drawn phone: shape and key order follow Sonim's own pictures of the XP3plus 5G */
@@ -85,6 +86,7 @@ a{color:inherit;text-underline-offset:3px}
 .why{background:var(--ink);color:#fff}.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;margin-top:36px}.rows p{margin:8px 0 0}.why .rows p{color:#d8d4c8}
 .strip{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 26px;margin-top:44px}.strip figure{margin:0;width:min(230px,calc((100% - (var(--n) - 1)*26px)/var(--n)))}.strip.large{gap:48px 40px}.strip.large figure{width:min(340px,calc((100% - (var(--n) - 1)*40px)/var(--n)))}.strip.large figcaption{max-width:none;font-size:17px}.strip .lid{width:100%}figcaption{margin-top:14px;font-size:15px;font-weight:600;text-align:center;max-width:230px}
 .steps{background:var(--sun)}.steps ol{list-style:none;counter-reset:s;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:16px}.steps li::before{content:counter(s);display:block;font-size:52px;font-weight:850;font-stretch:120%;line-height:1}.steps b{display:block;font-size:20px;margin-top:10px}.steps span{display:block;margin-top:4px}
+.usb{background:#f3f1ea;border-radius:20px;padding:24px;margin-top:20px}.usb .btn[disabled]{opacity:.55;cursor:default}.usb b{font-size:20px}.usb p{margin:6px 0 0}#usbsay{margin-top:18px;border-left:5px solid var(--rule);padding-left:16px}[data-state=wait] #usbsay{border-color:var(--sun)}[data-state=ok] #usbsay{border-color:#0b7a2a}[data-state=bad] #usbsay{border-color:#c22d16}.usb progress{display:block;width:100%;height:12px;margin-top:18px;accent-color:var(--sel)}.usb progress[hidden]{display:none}
 /* plain page heads */
 .phead{background:var(--sun);padding-block:clamp(30px,4vw,56px) clamp(38px,5vw,68px)}.phead h1{max-width:18ch}
 /* all apps */
