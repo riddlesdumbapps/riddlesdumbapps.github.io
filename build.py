@@ -3,11 +3,11 @@
 Needs Python 3 and Pillow. Words are in content.py, links are in static/config.js."""
 import hashlib,html,json,os,re,shutil,sys
 from PIL import Image
-from content import APPS
+from content import APPS,BETA
 import whyphone
 H=os.path.dirname(os.path.abspath(__file__));os.chdir(H)
 E=lambda s:html.escape(s,quote=True)
-BY={a['id']:a for a in APPS}
+BY={a['id']:a for a in APPS+BETA}
 LETTERS={'1':'','2':'ABC','3':'DEF','4':'GHI','5':'JKL','6':'MNO','7':'PQRS','8':'TUV','9':'WXYZ','*':'','0':'+','#':''}
 KEYNAME={'*':'star','#':'pound'}
 SZ={}
@@ -52,7 +52,7 @@ def phone():
 <script type="application/json" id="papps">{json.dumps(data,ensure_ascii=False).replace("</","<\\/")}</script></div>'''
 def cta(label='Start the upgrade'): return f'<a class="btn" href="{{p:install}}">{label}</a>'
 def nextapps(a):
-    i=APPS.index(a);r=[APPS[(i+j)%len(APPS)] for j in (1,2,3)]
+    i=APPS.index(a) if a in APPS else -1;r=[APPS[(i+j)%len(APPS)] for j in (1,2,3)]
     return '<nav class="more" aria-label="More apps">'+''.join(f'<a href="{{p:{b["id"]}}}">{icon(b,44)}<span><b>{b["name"]}</b>{E(b["line"])}</span></a>' for b in r)+'</nav>'
 
 def home():
@@ -101,7 +101,7 @@ def app(a):
     s=a['screens'];hero=(s*3)[:3];FILMING=a['id']=='tapedeck'
     stage=lid(*hero[1],'left',False)+still(*hero[0])+lid(*hero[2],'right',False)
     feats=''.join(f'<div><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t,d in a['feats'])
-    note=''.join(f'<li>{E(n)}</li>' for n in a['notes'])
+    note=''.join(f'<li>{n if a.get("beta") else E(n)}</li>' for n in a['notes'])
     star=f'<p class="star">* {E(a["star"])}</p>' if a.get('star') else ''
     figs=''.join(fig(n,c) for n,c in s);news=mix=''
     if a.get('latest'):
@@ -113,15 +113,20 @@ def app(a):
     safe=''
     if a.get('safe'):
         safe=f'<section class="feat safe"><div class="in"><h2>Privacy and security</h2><div class="rows">'+''.join(f'<div><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t,d in a['safe'])+f'</div><p class="src">Want to check for yourself? <a data-link="{a["id"]}Source">Read the source code</a></p><div class="upd"><h3>Keep it up to date</h3><p>{E(a["update"])}</p></div></div></section>'
-    early='<p class="early">Early version</p>' if a.get('early') else ''
-    return f'''<div class="app {'game ' if a.get('game') else ''}a-{a['id']}"><section class="ahero"><div class="in"><div class="say">{icon(a,72)}<h1>{a['name']}</h1>{early}<p class="lead">{E(a['line'])}</p><p>{E(a['intro'])}</p>{disc}<p class="act">{cta("Get it on my phone")}</p></div><div class="stage">{stage}{pause}</div></div></section>{mix}
+    early='<p class="early">Beta</p>' if a.get('beta') else '<p class="early">Early version</p>' if a.get('early') else ''
+    go=cta("Get it on my phone");how=''
+    if a.get('beta'):
+        go='<a class="btn" href="#get-beta">How to try it</a>'
+        how=f'<section class="steps" id="get-beta"><div class="in"><h2>How to try the beta</h2><ol><li><b>Get the T9Tools app</b><span>You need version 2.1 or newer. <a href="{{p:get}}">Put it on your phone</a> with one button and a USB cable.</span></li><li><b>Turn on Beta apps</b><span>Open Settings in T9Tools. The switch is off until you turn it on.</span></li><li><b>Choose Atlas</b><span>Install it over Wi-Fi, then download the map of your area.</span></li></ol><p>Found a problem? <a data-link="forum" data-path="/c/troubleshooting">Tell us on the forum</a>. Beta reports help the most. The code is <a href="https://github.com/riddlesdumbapps/t9tools/tree/main/atlas">on GitHub</a>.</p></div></section>'
+    return f'''<div class="app {'game ' if a.get('game') else ''}a-{a['id']}"><section class="ahero"><div class="in"><div class="say">{icon(a,72)}<h1>{a['name']}</h1>{early}<p class="lead">{E(a['line'])}</p><p>{E(a['intro'])}</p>{disc}<p class="act">{go}</p></div><div class="stage">{stage}{pause}</div></div></section>{mix}
 <section class="feat"><div class="in"><div class="rows">{feats}</div></div></section>
-<section class="shots"><div class="in"><h2>On the phone</h2><div class="strip large" style="--n:{4 if len(s) in (4,7) else 3}">{figs}</div></div></section>{safe}
-<section class="note"><div class="in"><div><h2>Good to know</h2><ul>{note}<li>These pictures show version {a['ver']}, with made-up sample data.</li></ul></div><div><h2>Try another key</h2>{nextapps(a)}</div>{star}</div></section>{news}</div>'''
+<section class="shots"><div class="in"><h2>On the phone</h2><div class="strip large" style="--n:{4 if len(s) in (4,7) else 3}">{figs}</div></div></section>{how}{safe}
+<section class="note"><div class="in"><div><h2>Good to know</h2><ul>{note}<li>These pictures show version {a['ver']}, {"in downtown Vancouver" if a.get("beta") else "with made-up sample data"}.</li></ul></div><div><h2>Try another key</h2>{nextapps(a)}</div>{star}</div></section>{news}</div>'''
 
 def apps():
     r=''.join(f'<a class="arow" href="{{p:{a["id"]}}}">{lid(a["screen"],a["name"])}<span class="t">{icon(a,52)}<b>{a["name"]}</b><span>{E(a["line"]+(" "+a["more"] if a.get("more") else ""))}</span><em>{E(a["tag"])}</em></span></a>' for a in APPS)
-    return f'<section class="phead"><div class="in"><h1>All eleven apps</h1><p class="lead">Every one is made for a keypad and works without touch. Open any of them for a closer look.</p></div></section><section class="alist"><div class="in">{r}</div></section>'
+    b=''.join(f'<section class="beta"><div class="in"><div><p class="early">Beta app</p><h2>{icon(a,64)}{a["name"]}</h2><p class="lead">{E(a["line"])}</p><p>It’s new and still being tested. Directions can be wrong, so always follow the road and its signs.</p><p class="act"><a class="btn" href="{{p:{a["id"]}}}">See Atlas</a></p></div><div class="pair">{lid(a["screens"][0][0],a["screens"][0][1])}{lid(a["screens"][1][0],a["screens"][1][1])}</div></div></section>' for a in BETA)
+    return f'<section class="phead"><div class="in"><h1>All eleven apps</h1><p class="lead">Every one is made for a keypad and works without touch. Open any of them for a closer look.</p></div></section>{b}<section class="alist"><div class="in">{r}</div></section>'
 
 def install():
     k=lambda t:f'<kbd>{t}</kbd>'
@@ -176,6 +181,7 @@ def privacy():
     on=[('sidekick','Your questions go to Tavily for web search. If you connect Google’s Gemini, your voice and questions go to Google too. It uses the microphone only for asking by voice.'),
      ('nutrition-buddy','Your food log stays on the phone. Meal photos are off until you add your own Google key, and the app explains that photos go to Google before you do. If a barcode isn’t on the phone, it can look up the number online. You can turn that off.'),
      ('tapedeck','Plays the music on your phone. When you ask it to find a cover, it looks up the album and artist online.'),
+     ('atlas','A beta. Maps download from servers run by CoMaps volunteers, which can see your internet address and which maps you ask for. Search and directions run on the phone. It uses your location to show where you are and guide you.'),
      ('pigeon','Messages and calls go through Signal, with Signal’s end-to-end encryption. Signal’s service knows the phone number your account is registered with. Pigeon is unofficial, and its page says more about privacy and security.')]
     li=lambda l:''.join(f'<li><b>{"The games" if i=="games" else BY[i]["name"]}.</b> {E(t)}</li>' for i,t in l)
     return f'''<section class="phead"><div class="in"><h1>Your information stays on your phone</h1><p class="lead">What you write down in these apps is saved on the phone in your hand. There’s no T9Tools account and no T9Tools cloud, so we never see it.</p></div></section>
@@ -186,8 +192,8 @@ def privacy():
 
 def about():
     return '''<section class="phead"><div class="in"><h1>Licences and source code</h1><p class="lead">T9Tools is made by riddlesdumbapps, on top of a lot of good open source work.</p></div></section>
-<section class="legal"><div class="in"><h2>Source code</h2><p>Every app is open source. Read the code, change it and share it under the same terms. Launchpad and the seven other apps are <a href="https://github.com/riddlesdumbapps/t9tools">together on GitHub</a>, and the games <a href="https://github.com/riddlesdumbapps/riddlesdumbapps">have their own page</a>.</p><ul><li><b>Launchpad, Tapedeck, To-Do, Nutrition Buddy, Weigh-In and Pocketbook</b> are GPL-3.0.</li><li><b>Sidekick</b> is GPL-3.0, including its voice engine. <a data-link="sidekickSource">Sidekick source</a></li><li><b>Pigeon</b> is AGPL-3.0, built on Signal-Android. <a data-link="pigeonSource">Pigeon source</a></li><li><b>Dumb Snake and Dumb Bricks</b> are GPL-3.0.</li></ul>
-<h2>Data, voices and fonts</h2><ul><li>Nutrition Buddy contains information from <a href="https://world.openfoodfacts.org">Open Food Facts</a>, made available under the Open Database License, and from USDA FoodData Central. Barcode reading uses ZXing (Apache 2.0).</li><li>Sidekick’s woman’s voice (hfc_female) is CC BY-NC-SA 4.0: free to share with credit, not for sale.</li><li>Pocketbook reads receipts with Tesseract (Apache 2.0).</li><li>Tapedeck finds covers through MusicBrainz and the Cover Art Archive. Cover images belong to their owners.</li><li>This site uses Archivo and Jersey 10 (SIL Open Font License). The Install T9Tools button uses Tango by Simon Chan (MIT).</li></ul>
+<section class="legal"><div class="in"><h2>Source code</h2><p>Every app is open source. Read the code, change it and share it under the same terms. Launchpad and the seven other apps are <a href="https://github.com/riddlesdumbapps/t9tools">together on GitHub</a>, and the games <a href="https://github.com/riddlesdumbapps/riddlesdumbapps">have their own page</a>.</p><ul><li><b>Launchpad, Tapedeck, To-Do, Nutrition Buddy, Weigh-In and Pocketbook</b> are GPL-3.0. So are Atlas’s own screens.</li><li><b>Sidekick</b> is GPL-3.0, including its voice engine. <a data-link="sidekickSource">Sidekick source</a></li><li><b>Pigeon</b> is AGPL-3.0, built on Signal-Android. <a data-link="pigeonSource">Pigeon source</a></li><li><b>Dumb Snake and Dumb Bricks</b> are GPL-3.0.</li></ul>
+<h2>Data, voices and fonts</h2><ul><li>Nutrition Buddy contains information from <a href="https://world.openfoodfacts.org">Open Food Facts</a>, made available under the Open Database License, and from USDA FoodData Central. Barcode reading uses ZXing (Apache 2.0).</li><li>Sidekick’s woman’s voice (hfc_female) is CC BY-NC-SA 4.0: free to share with credit, not for sale.</li><li>Pocketbook reads receipts with Tesseract (Apache 2.0).</li><li>Tapedeck finds covers through MusicBrainz and the Cover Art Archive. Cover images belong to their owners.</li><li>Atlas shows map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, under the Open Database License. It’s built on the <a href="https://github.com/comaps/comaps">CoMaps</a> engine (Apache 2.0), and the CoMaps project doesn’t make or support it.</li><li>This site uses Archivo and Jersey 10 (SIL Open Font License). The Install T9Tools button uses Tango by Simon Chan (MIT).</li></ul>
 <h2>Who we aren’t</h2><p>T9Tools is independent. Sonim Technologies, Signal Messenger and Google don’t make, support or endorse it, and their names belong to them. Installing apps this way is your choice and your responsibility.</p>
 <h2>Privacy</h2><p><a href="{p:privacy}">What each app can use, and what stays on your phone</a></p></div></section>'''
 
@@ -202,7 +208,7 @@ def build_pages():
     'why-xp3':('Why the Sonim XP3+ 5G | T9Tools','Choosing a dumbphone in Canada or the United States? Price, battery, 5G, softkeys and privacy of the Sonim XP3+ 5G, with checked facts.',whyphone.page(still,lid,fig,cta)),
     'about':('Licences and source | T9Tools','Licences, source code and credits for T9Tools.',about()),
     'launchpad':('Launchpad for the Sonim XP3+ 5G','The only third-party launcher designed for the Sonim XP3+ 5G.',launchpad())}
-    for a in APPS[1:]: P[a['id']]=(f"{a['name']} | T9Tools",a['line'],app(a))
+    for a in APPS[1:]+BETA: P[a['id']]=(f"{a['name']} | T9Tools",a['line'],app(a))
     return P
 
 NAV='''<a class="skip" href="#main">Skip to the page</a><header class="bar"><div class="in"><a class="logo" href="{p:index}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>T9Tools</a><nav aria-label="Main"><a href="{p:launchpad}">Launchpad</a><a href="{p:apps}">Apps</a><a href="{p:install}">Upgrade</a><a href="{p:forum}">Forum</a><a href="{p:support}">Buy me a coffee</a></nav></div></header>'''
@@ -210,13 +216,13 @@ FOOT='''<footer><div class="in"><div><b>T9Tools</b><p>Made for the Sonim XP3+ 5G
 
 def t9more(a):
     if not a.get('t9more'): return ''
-    h,l,p=a['t9more'];return f'<h2>{E(h)}</h2><p>{E(l)}</p><h2>Privacy and updates</h2><ul>'+''.join(f'<li>{E(x)}</li>' for x in p)+'</ul>'
+    h,l,p=a['t9more'];return f'<h2>{E(h)}</h2><p>{E(l)}</p><h2>'+('Good to know' if a.get('beta') else 'Privacy and updates')+'</h2><ul>'+''.join(f'<li>{E(x)}</li>' for x in p)+'</ul>'
 
 def t9():
     L=[]
     order='123456789*0'
     rows=''.join(f'<a href="#{a["id"]}" data-k="{a["key"]}"><i>{a["key"]}</i><span>{a["name"]}<small>{E(a["tag"])}</small></span></a>' for a in APPS)
-    for a in APPS:
+    for a in APPS+BETA:
         L.append(f'<section class="v" id="{a["id"]}"><h1>{a["name"]}</h1><p class="l">{E(a["line"])}</p><img src="../img/t9-{a["id"]}.webp" width="{T9W}" height="{T9H}" alt="" loading="lazy"><ul>{"".join(f"<li>{E(x)}</li>" for x in a["short"])}</ul>{t9more(a)}<a href="#get">How to get it</a><a href="#home">All apps</a></section>')
     L.append('''<section class="v" id="get"><h1>Get T9Tools</h1><p class="l">You need a USB cable and another device once. After that, this phone gets its own apps and updates.</p>
 <h2>1. On this phone</h2><ol><li>Open Settings, then About phone.</li><li>Press OK on Build number seven times.</li><li>Go Back, open System, then Developer options.</li><li>Turn on USB debugging.</li></ol><a href="#nodev">No Developer options?</a>
@@ -234,7 +240,7 @@ def t9():
 <section class="v" id="privacy"><h1>Private by design</h1><p class="l">What you write down stays on this phone. No T9Tools account, no ads, no tracking.</p><ul><li>Launchpad, To-Do, Weigh-In, Pocketbook and the games can’t go online.</li><li>Sidekick sends your questions to the web.</li><li>Meal photos go to Google, only if you set that up.</li><li>Tapedeck looks up covers when you ask.</li><li>Pigeon uses Signal.</li><li>The T9Tools app checks GitHub for new versions. It sends nothing about you.</li></ul><a href="#home">All apps</a></section>
 <section class="v" id="coffee"><h1>Buy me a coffee</h1><p class="l">T9Tools is free, with no ads. A coffee helps pay for the next app.</p><a data-link="coffee">Open the coffee page</a><p>It’s easier to pay on a computer or tablet. The link is on this same website there.</p><a href="#home">All apps</a></section>''')
     L.append(whyphone.T9)
-    home=f'<section id="home"><h1>T9Tools</h1><p class="l">A new home screen and ten apps for this phone. Free, no ads, all buttons.</p><p class="hint">Press a number, or use the arrows and OK.</p><nav>{rows}<a class="go" href="#get" data-k="#"><i>#</i><span>Get T9Tools<small>A cable, once</small></span></a></nav><a href="#forum">Forum</a><a href="#privacy">Privacy</a><a href="#why-xp3">Why this phone</a><a href="#coffee">Buy me a coffee</a><a href="../?full=1" id="full">Full website</a><p class="fine">By riddlesdumbapps. Not connected with Sonim Technologies.</p></section>'
+    home=f'<section id="home"><h1>T9Tools</h1><p class="l">A new home screen and ten apps for this phone. Free, no ads, all buttons.</p><p class="hint">Press a number, or use the arrows and OK.</p><nav>{rows}<a class="go" href="#get" data-k="#"><i>#</i><span>Get T9Tools<small>A cable, once</small></span></a></nav>{"".join(f"""<a href="#{a["id"]}">{a["name"]} (beta)</a>""" for a in BETA)}<a href="#forum">Forum</a><a href="#privacy">Privacy</a><a href="#why-xp3">Why this phone</a><a href="#coffee">Buy me a coffee</a><a href="../?full=1" id="full">Full website</a><p class="fine">By riddlesdumbapps. Not connected with Sonim Technologies.</p></section>'
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>T9Tools keypad version</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="../img/icon-launchpad.png"><link rel="stylesheet" href="t9.css"></head><body>{"".join(L)}{home}<script src="../static/config.js"></script><script src="t9.js"></script></body></html>'''
 
 def main():
@@ -252,7 +258,7 @@ def main():
             m=Image.open(f'screens/{n}.png').convert('RGB');flat='dumb-' in n
             m.save(f'docs/img/{n}.webp',quality=84,method=6,lossless=flat)
     T9W,T9H=240,427
-    for a in APPS: Image.open(f'screens/{a["screen"]}.png').convert('RGB').resize((T9W,T9H),Image.LANCZOS).save(f'docs/img/t9-{a["id"]}.webp',quality=78,method=6)
+    for a in APPS+BETA: Image.open(f'screens/{a["screen"]}.png').convert('RGB').resize((T9W,T9H),Image.LANCZOS).save(f'docs/img/t9-{a["id"]}.webp',quality=78,method=6)
     for f in os.listdir('icons'): shutil.copy('icons/'+f,'docs/img/icon-'+f)
     for f,_,_ in PAPERS:
         m=Image.open(f'papers/paper_{f}.webp').convert('RGB');m.save(f'docs/img/paper-{f}.webp',quality=80);m.resize((150,267),Image.LANCZOS).save(f'docs/img/paper-{f}-s.webp',quality=80)

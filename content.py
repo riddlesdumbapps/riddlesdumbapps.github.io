@@ -124,3 +124,18 @@ dict(id='dumb-bricks',key='0',name='Dumb Bricks',tag='Game',ver='1.0.4',game=Tru
  screens=[('dumb-bricks-level19','Level 19'),('dumb-bricks-level12','Level 12'),('dumb-bricks-level1','Level 1'),('dumb-bricks-title','The menu')],
  short=['Left and right move, OK launches.','Twenty levels and falling power-ups.','No internet, no ads.'],notes=['Free and open source under GPL-3.0.']),
 ]
+# Apps people can try before they're finished. They get a page and the banner on the Apps page, but no number key.
+BETA=[dict(id='atlas',name='Atlas by T9Tools',tag='Maps',ver='0.1.0',screen='atlas-map',beta=True,
+ line='Offline maps and directions, laid out for the keys on your phone.',
+ intro='Download the map of your area once. After that the map, search and directions work without internet. Everything is on the softkeys, the arrows and the numbers, so nothing is out of reach.',
+ disc='Atlas is a beta, an early version to try out. Directions can be wrong, so always follow the road and its signs.',
+ feats=[('Works without internet','Pick a country or region and download it over Wi-Fi. Search and directions then work anywhere on that map.'),
+  ('Made for the keys','Search and Menu are on the softkeys. Arrows move the map, pound zooms in, star zooms out and 0 goes to where you are.'),
+  ('A number for everything','Nearby is 2, Go home is 3 and Saved places is 5. The same numbers work on the map and in the menu.'),
+  ('Drive, walk or bike','See the whole route and every turn before you go. Turns can be spoken aloud if your phone has a voice set up.'),
+  ('What’s nearby','Food, gas, parking, pharmacies and more, with the closest first.'),
+  ('Light and dark','The map and the menus turn dark at night, or stay the way you like.')],
+ screens=[('atlas-map','The map, offline'),('atlas-route','The whole route'),('atlas-dark','Dark at night'),('atlas-steps','Every turn'),('atlas-nearby','Nearby, closest first'),('atlas-search','Search'),('atlas-menu','The menu')],
+ short=['Download your area once. Search and directions then work offline.','Search and Menu are on the softkeys. Pound zooms in, star zooms out.','Drive, walk or bike, with every turn listed.'],
+ t9more=('This is a beta','Directions can be wrong, so always follow the road and its signs.',['To get it, open Settings in the T9Tools app and turn on Beta apps. Then choose Atlas.','There’s no live traffic, and some places are missing.','Search and directions run on this phone. Maps download from CoMaps’ servers.','Map data is © OpenStreetMap contributors. Built on the CoMaps engine, and not made or supported by CoMaps.']),
+ notes=['There’s no live traffic, and some businesses and places are missing from the map.','The app is 122 MB, with a simple map of the whole world. The detailed map of your area comes on top of that.','Atlas has passed tests on a simulated phone, but GPS, spoken directions and smoothness still need testing on real XP3+ phones.','Map data is © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Atlas is built on the open source <a href="https://github.com/comaps/comaps">CoMaps</a> engine. The CoMaps project doesn’t make or support it.'])]
