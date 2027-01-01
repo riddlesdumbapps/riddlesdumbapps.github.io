@@ -114,10 +114,10 @@ def app(a):
     if a.get('safe'):
         safe=f'<section class="feat safe"><div class="in"><h2>Privacy and security</h2><div class="rows">'+''.join(f'<div><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t,d in a['safe'])+f'</div><p class="src">Want to check for yourself? <a data-link="{a["id"]}Source">Read the source code</a></p><div class="upd"><h3>Keep it up to date</h3><p>{E(a["update"])}</p></div></div></section>'
     early='<p class="early">Early version</p>' if a.get('early') else ''
-    return f'''<div class="app {'game ' if a.get('game') else ''}a-{a['id']}"><section class="ahero"><div class="in"><div class="say">{icon(a,72)}<h1>{a['name']}</h1>{early}<p class="lead">{E(a['line'])}</p><p>{E(a['intro'])}</p>{disc}<p class="act">{cta("Get it on my phone")}</p></div><div class="stage">{stage}{pause}</div></div></section>{news}{mix}
+    return f'''<div class="app {'game ' if a.get('game') else ''}a-{a['id']}"><section class="ahero"><div class="in"><div class="say">{icon(a,72)}<h1>{a['name']}</h1>{early}<p class="lead">{E(a['line'])}</p><p>{E(a['intro'])}</p>{disc}<p class="act">{cta("Get it on my phone")}</p></div><div class="stage">{stage}{pause}</div></div></section>{mix}
 <section class="feat"><div class="in"><div class="rows">{feats}</div></div></section>
 <section class="shots"><div class="in"><h2>On the phone</h2><div class="strip large" style="--n:{4 if len(s) in (4,7) else 3}">{figs}</div></div></section>{safe}
-<section class="note"><div class="in"><div><h2>Good to know</h2><ul>{note}<li>These pictures show version {a['ver']}, with made-up sample data.</li></ul></div><div><h2>Try another key</h2>{nextapps(a)}</div>{star}</div></section></div>'''
+<section class="note"><div class="in"><div><h2>Good to know</h2><ul>{note}<li>These pictures show version {a['ver']}, with made-up sample data.</li></ul></div><div><h2>Try another key</h2>{nextapps(a)}</div>{star}</div></section>{news}</div>'''
 
 def apps():
     r=''.join(f'<a class="arow" href="{{p:{a["id"]}}}">{lid(a["screen"],a["name"])}<span class="t">{icon(a,52)}<b>{a["name"]}</b><span>{E(a["line"]+(" "+a["more"] if a.get("more") else ""))}</span><em>{E(a["tag"])}</em></span></a>' for a in APPS)
