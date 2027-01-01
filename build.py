@@ -3,7 +3,7 @@
 Needs Python 3 and Pillow. Words are in content.py, links are in static/config.js."""
 import hashlib,html,json,os,re,shutil,sys
 from PIL import Image
-from content import APPS,BETA
+from content import APPS,BETA,ALL
 import whyphone
 H=os.path.dirname(os.path.abspath(__file__));os.chdir(H)
 E=lambda s:html.escape(s,quote=True)
@@ -28,8 +28,7 @@ def keypad(live):
     SUB={'1':svg('M18.5 6a5.5 5.5 0 0 0-4.4 8.8H9.9A5.5 5.5 0 1 0 5.5 17h13a5.5 5.5 0 0 0 0-11zm-13 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zm13 0a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z'),'*':svg('M18 9h-1V7A5 5 0 0 0 7 7v2H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1zM9 7a3 3 0 0 1 6 0v2H9z'),'#':svg('M12 3 4 12h4v7h8v-7h4zm0 3 3.6 4H14v7h-4v-7H8.4z')}
     keys=''
     for k in '123456789*0#':
-        nm=next((x['name'] for x in APPS if x['key']==k),'Get T9Tools')
-        keys+=key(k,f'Key {KEYNAME.get(k,k)}: {nm}',f'<b>{k}</b>{SUB.get(k) or f'<small>{LETTERS[k]}</small>'}','k')
+        keys+=key(k,f'Key {KEYNAME.get(k,k)}',f'<b>{k}</b>{SUB.get(k) or f'<small>{LETTERS[k]}</small>'}','k')
     return f'''<div class="edge">{key("ptt","Push-to-talk key: Sidekick","","ptt")}{key("volup","Volume up","","vu")}{key("voldn","Volume down","","vd")}{key("sos","Emergency key","","sos")}</div>''',f'''<div class="base"><div class="well"><div class="ctl"><div class="sks">{key("left","Left softkey","<i></i>","sk s1")}{key("mid","Middle softkey","<i></i>","sk s2")}{key("right","Right softkey","<i></i>","sk s3")}</div>
 {key("spk","Speaker key: key sounds on or off",svg("M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"),"fn spk")}{key("call","Call key: get T9Tools",svg(HANG),"fn call")}
 <div class="pad">{key("up","Up","","au")}{key("lt","Left","","al")}{key("ok","OK","OK","ok")}{key("rt","Right","","ar")}{key("down","Down","","ad")}</div>
@@ -40,9 +39,9 @@ def still(n,alt,cls=''):
 LOOKPICS=[('launchpad-aurora','The Modern look'),('launchpad-notes','Notifications'),('launchpad-minimal','The Minimal look'),('launchpad-nostalgic','The Nostalgic look'),('launchpad-oldpc','The Old PC look')]
 def phone():
     """The phone at the top of the home page. Every key works: static/site.js holds what they do."""
-    data=[dict(k=a['key'],id=a['id'],name=a['name'],line=a['line'],href='{p:%s}'%a['id'],pics=LOOKPICS if a['id']=='launchpad' else a['screens']) for a in APPS]
-    data.append(dict(k='#',id='install',name='Get T9Tools',line='One button and a USB cable. No computer needed.',href='{p:install}',pics=[]))
-    tiles=''.join(f'<span class="t{" lit" if a["key"]=="5" else ""}" data-app="{i}">{icon(a,56)}<b>{E(a["name"].replace("Nutrition Buddy","Nutrition").replace("Dumb Mining","Mining"))}</b></span>' for i,a in enumerate(APPS[:9]))
+    data=[dict(id=a['id'],name='Atlas (beta)' if a['id']=='atlas' else a['name'],line=a['line'],href='{p:%s}'%a['id'],pics=LOOKPICS if a['id']=='launchpad' else a['screens']) for a in ALL]
+    data.append(dict(id='install',name='Get T9Tools',line='One button and a USB cable. No computer needed.',href='{p:install}',pics=[]))
+    tiles=''.join(f'<span class="t{" lit" if i==4 else ""}" data-app="{i}">{icon(a,56)}<b>{E(a["name"].replace("Nutrition Buddy","Nutrition").replace(" by T9Tools",""))}</b></span>' for i,a in enumerate(ALL[:9]))
     edge,base=keypad(True)
     return f'''<div class="phone" id="phone" tabindex="-1" role="group" aria-label="A flip phone you can try. Every key works.">
 {edge}
@@ -51,23 +50,21 @@ def phone():
 {base}
 <script type="application/json" id="papps">{json.dumps(data,ensure_ascii=False).replace("</","<\\/")}</script></div>'''
 def cta(label='Start the upgrade'): return f'<a class="btn" href="{{p:install}}">{label}</a>'
+BADGE=' <i class="bt">Beta</i>'
 def nextapps(a):
     i=APPS.index(a) if a in APPS else -1;r=[APPS[(i+j)%len(APPS)] for j in (1,2,3)]
     return '<nav class="more" aria-label="More apps">'+''.join(f'<a href="{{p:{b["id"]}}}">{icon(b,44)}<span><b>{b["name"]}</b>{E(b["line"])}</span></a>' for b in r)+'</nav>'
 
 def home():
-    grid=''
-    for k in '123456789*0#':
-        a=next((x for x in APPS if x['key']==k),None)
-        if a: grid+=f'<a class="cap" href="{{p:{a["id"]}}}"><i>{k}</i>{icon(a,60)}<b>{a["name"]}</b><span>{E(a["line"])}</span></a>'
-        else: grid+='<a class="cap go" href="{p:install}"><i>#</i><b>Get T9Tools</b><span>One button on this site puts it on your phone.</span></a>'
+    grid=''.join(f'<a class="cap" href="{{p:{a["id"]}}}">{icon(a,60)}<b>{a["name"]}{BADGE if a.get("beta") else ""}</b><span>{E(a["line"])}</span></a>' for a in ALL)
+    grid+='<a class="cap go" href="{p:install}"><b>Get T9Tools</b><span>One button on this site puts it on your phone.</span></a>'
     return f'''<section class="hero"><div class="in"><div class="say"><h1>Upgrade your Sonim XP3+ 5G with T9Tools</h1>
-<p class="lead">A new home screen and ten apps made for real buttons. They’re free, with no ads, and fully optimized to take advantage of every key.</p>
+<p class="lead">A new home screen and eleven apps made for real buttons. They’re free, with no ads, and fully optimized to take advantage of every key.</p>
 <p class="act">{cta()}<a class="btn line" href="{{p:launchpad}}">Meet Launchpad</a></p>
-</div>{phone()}<div class="now"><div aria-live="polite"><b id="nowname">Go on, press the buttons</b><span id="nowline">Every key on this phone works. Number keys open the apps, and the arrows move around.</span></div><p class="act"><a class="btn line" id="nowgo" href="{{p:apps}}">See all the apps</a></p></div></div></section>
+</div>{phone()}<div class="now"><div aria-live="polite"><b id="nowname">Go on, press the buttons</b><span id="nowline">Every key on this phone works. Move with the arrows and press OK to open an app.</span></div><p class="act"><a class="btn line" id="nowgo" href="{{p:apps}}">See all the apps</a></p></div></div></section>
 <section class="lpband"><div class="in"><div><h2>Make the home screen yours</h2><p>Launchpad is the only third-party launcher designed for the Sonim XP3+ 5G. It replaces the home screen with nine big tiles, softkeys you choose, and a quick launch on every number key.</p><p class="act"><a class="btn sun" href="{{p:launchpad}}">See Launchpad</a></p></div>
 <div class="fan">{lid("launchpad-nostalgic","The Nostalgic look")}{lid("launchpad-minimal","The Minimal look")}{lid("launchpad-misty","The Modern look with the Misty ridges wallpaper")}{lid("launchpad-oldpc","The Old PC look")}{lid("launchpad-dark","The Dark look")}</div></div></section>
-<section class="keysec"><div class="in"><h2>One key for every app</h2><p class="lead">Take them all, or only the ones you want.</p><div class="caps">{grid}</div></div></section>
+<section class="keysec"><div class="in"><h2>Meet the apps</h2><p class="lead">Take them all, or only the ones you want.</p><div class="caps">{grid}</div></div></section>
 <section class="why"><div class="in"><h2>Why people with buttons like it</h2><div class="rows">
 <div><h3>Everything answers to the keypad</h3><p>Arrows, OK, Back, numbers and softkeys reach every feature. The choice you’re on is always lit up, so you never lose your place.</p></div>
 <div><h3>Text you can read at arm’s length</h3><p>Screens are drawn for the phone’s own 480 by 854 display. Launchpad’s app list comes in four sizes.</p></div>
@@ -121,11 +118,10 @@ def app(a):
     return f'''<div class="app {'game ' if a.get('game') else ''}a-{a['id']}"><section class="ahero"><div class="in"><div class="say">{icon(a,72)}<h1>{a['name']}</h1>{early}<p class="lead">{E(a['line'])}</p><p>{E(a['intro'])}</p>{disc}<p class="act">{go}</p></div><div class="stage">{stage}{pause}</div></div></section>{mix}
 <section class="feat"><div class="in"><div class="rows">{feats}</div></div></section>
 <section class="shots"><div class="in"><h2>On the phone</h2><div class="strip large" style="--n:{4 if len(s) in (4,7) else 3}">{figs}</div></div></section>{how}{safe}
-<section class="note"><div class="in"><div><h2>Good to know</h2><ul>{note}<li>These pictures show version {a['ver']}, {"in downtown Vancouver" if a.get("beta") else "with made-up sample data"}.</li></ul></div><div><h2>Try another key</h2>{nextapps(a)}</div>{star}</div></section>{news}</div>'''
+<section class="note"><div class="in"><div><h2>Good to know</h2><ul>{note}<li>These pictures show version {a['ver']}, {"in downtown Vancouver" if a.get("beta") else "with made-up sample data"}.</li></ul></div><div><h2>More apps</h2>{nextapps(a)}</div>{star}</div></section>{news}</div>'''
 
 def apps():
-    g=next(i for i,a in enumerate(APPS) if a.get('game'));tiles=APPS[:g]+BETA+APPS[g:];badge=' <i class="bt">Beta</i>'  # betas stand before the games
-    r=''.join(f'<a class="arow" href="{{p:{a["id"]}}}">{lid(a["screen"],a["name"])}<span class="t">{icon(a,52)}<b>{a["name"]}{badge if a.get("beta") else ""}</b><span>{E(a["line"]+(" "+a["more"] if a.get("more") else ""))}</span><em>{E(a["tag"])}</em></span></a>' for a in tiles)
+    r=''.join(f'<a class="arow" href="{{p:{a["id"]}}}">{lid(a["screen"],a["name"])}<span class="t">{icon(a,52)}<b>{a["name"]}{BADGE if a.get("beta") else ""}</b><span>{E(a["line"]+(" "+a["more"] if a.get("more") else ""))}</span><em>{E(a["tag"])}</em></span></a>' for a in ALL)
     return f'<section class="phead"><div class="in"><h1>All twelve apps</h1><p class="lead">Every one is made for a keypad and works without touch. Open any of them for a closer look.</p></div></section><section class="alist"><div class="in">{r}</div></section>'
 
 def install():
@@ -198,7 +194,7 @@ def about():
 <h2>Privacy</h2><p><a href="{p:privacy}">What each app can use, and what stays on your phone</a></p></div></section>'''
 
 def build_pages():
-    P={'index':('T9Tools for the Sonim XP3+ 5G','A home screen and ten free apps for the Sonim XP3+ 5G flip phone. Made for real buttons, no touch screen needed.',home()),
+    P={'index':('T9Tools for the Sonim XP3+ 5G','A home screen and eleven free apps for the Sonim XP3+ 5G flip phone. Made for real buttons, no touch screen needed.',home()),
     'apps':('All twelve T9Tools apps','Every T9Tools app for the Sonim XP3+ 5G.',apps()),
     'install':('How to upgrade your Sonim XP3+ 5G','Three steps to put T9Tools on a Sonim XP3+ 5G, with a computer and a USB cable.',install()),
     'get':('Install T9Tools on your Sonim XP3+ 5G','Put the T9Tools app on a Sonim XP3+ 5G from your browser, with a USB cable and one button.',get()),
@@ -220,8 +216,7 @@ def t9more(a):
 
 def t9():
     L=[]
-    order='123456789*0'
-    rows=''.join(f'<a href="#{a["id"]}" data-k="{a["key"]}"><i>{a["key"]}</i><span>{a["name"]}<small>{E(a["tag"])}</small></span></a>' for a in APPS)
+    rows=''.join(f'<a href="#{a["id"]}"><img src="../img/icon-{a["id"]}.{"svg" if a["id"]=="pigeon" else "png"}" width="40" height="40" alt=""><span>{a["name"]}<small>{E(a["tag"])}{" · beta" if a.get("beta") else ""}</small></span></a>' for a in ALL)
     for a in APPS+BETA:
         L.append(f'<section class="v" id="{a["id"]}"><h1>{a["name"]}</h1><p class="l">{E(a["line"])}</p><img src="../img/t9-{a["id"]}.webp" width="{T9W}" height="{T9H}" alt="" loading="lazy"><ul>{"".join(f"<li>{E(x)}</li>" for x in a["short"])}</ul>{t9more(a)}<a href="#get">How to get it</a><a href="#home">All apps</a></section>')
     L.append('''<section class="v" id="get"><h1>Get T9Tools</h1><p class="l">You need a USB cable and another device once. After that, this phone gets its own apps and updates.</p>
@@ -240,7 +235,7 @@ def t9():
 <section class="v" id="privacy"><h1>Private by design</h1><p class="l">What you write down stays on this phone. No T9Tools account, no ads, no tracking.</p><ul><li>Launchpad, To-Do, Weigh-In, Pocketbook and the games can’t go online.</li><li>Sidekick sends your questions to the web.</li><li>Meal photos go to Google, only if you set that up.</li><li>Tapedeck looks up covers when you ask.</li><li>Pigeon uses Signal.</li><li>The T9Tools app checks GitHub for new versions. It sends nothing about you.</li></ul><a href="#home">All apps</a></section>
 <section class="v" id="coffee"><h1>Buy me a coffee</h1><p class="l">T9Tools is free, with no ads. A coffee helps pay for the next app.</p><a data-link="coffee">Open the coffee page</a><p>It’s easier to pay on a computer or tablet. The link is on this same website there.</p><a href="#home">All apps</a></section>''')
     L.append(whyphone.T9)
-    home=f'<section id="home"><h1>T9Tools</h1><p class="l">A new home screen and ten apps for this phone. Free, no ads, all buttons.</p><p class="hint">Press a number, or use the arrows and OK.</p><nav>{rows}<a class="go" href="#get" data-k="#"><i>#</i><span>Get T9Tools<small>A cable, once</small></span></a></nav>{"".join(f"""<a href="#{a["id"]}">{a["name"]} (beta)</a>""" for a in BETA)}<a href="#forum">Forum</a><a href="#privacy">Privacy</a><a href="#why-xp3">Why this phone</a><a href="#coffee">Buy me a coffee</a><a href="../?full=1" id="full">Full website</a><p class="fine">By riddlesdumbapps. Not connected with Sonim Technologies.</p></section>'
+    home=f'<section id="home"><h1>T9Tools</h1><p class="l">A new home screen and eleven apps for this phone. Free, no ads, all buttons.</p><p class="hint">Use the arrows and OK.</p><nav>{rows}<a class="go" href="#get"><span>Get T9Tools<small>A cable, once</small></span></a></nav><a href="#forum">Forum</a><a href="#privacy">Privacy</a><a href="#why-xp3">Why this phone</a><a href="#coffee">Buy me a coffee</a><a href="../?full=1" id="full">Full website</a><p class="fine">By riddlesdumbapps. Not connected with Sonim Technologies.</p></section>'
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>T9Tools keypad version</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="../img/icon-launchpad.png"><link rel="stylesheet" href="t9.css"></head><body>{"".join(L)}{home}<script src="../static/config.js"></script><script src="t9.js"></script></body></html>'''
 
 def main():
@@ -280,6 +275,6 @@ def main():
     pages={k:(t,d,re.sub(r'<button type="button" class="btn" id="usbgo">.*?</noscript>',f'<a class="btn" href="{LIVE}get">Open the real page</a><p>The button works on the live site only.</p>',b)) for k,(t,d,b) in pages.items()}
     hl=lambda s:re.sub(r'\{p:([a-z0-9-]+)\}',lambda m:'#home' if m[1]=='index' else '#'+m[1],s)
     views=''.join(f'<div class="view" data-view="{"home" if k=="index" else k}"{"" if k=="index" else " hidden"}>{b}</div>' for k,(t,d,b) in pages.items())
-    kp='<div class="view" data-view="keypad" hidden><section class="phead"><div class="in"><h1>The keypad version</h1><p class="lead">Your XP3+ 5G gets this by itself. Click inside, then use the arrows, Enter and number keys.</p></div></section><section class="kp"><iframe title="Keypad version" data-src="t9/index.html" width="320" height="569"></iframe></section></div>'
+    kp='<div class="view" data-view="keypad" hidden><section class="phead"><div class="in"><h1>The keypad version</h1><p class="lead">Your XP3+ 5G gets this by itself. Click inside, then use the arrows and Enter.</p></div></section><section class="kp"><iframe title="Keypad version" data-src="t9/index.html" width="320" height="569"></iframe></section></div>'
     open('preview/index.html','w').write(hl(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>T9Tools website</title><meta name="claude:search" content="Website for T9Tools, a set of free keypad apps for the Sonim XP3+ 5G flip phone. Visitors press keys on a drawn flip phone to see each app, read how to install them, and look at the Launchpad home screen in five looks. Bold yellow, white and black. Also called a landing page or product site."><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="static/site.css"></head><body data-preview>{NAV}<main id="main">{views}{kp}</main>{FOOT}<script src="static/config.js"></script><script src="static/site.js"></script></body></html>'))
 if __name__=='__main__': main()

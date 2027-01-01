@@ -10,7 +10,7 @@ Words: `content.py` (apps) and `build.py` (home, install, Launchpad, support, li
 Pictures of Weigh-In, To-Do, Nutrition Buddy, Pocketbook and Sidekick come from each app's `desktop/Shots.java` with the size set to 480x854 and made-up shop and town names. No real names, towns or numbers in pictures.
 
 ## Keypad version
-`t9/` is for the phone's own browser: one column, big text, plain links. Number keys open apps, arrows move the highlight. `detect.js` (put in every page) sends an XP3+ there: by the model X320 in the browser's name, by asking the browser for the model, or because it is a small Android phone without touch. `?full=1` keeps the full site and is remembered; the footer's Keypad version link clears that.
+`t9/` is for the phone's own browser: one column, big text, plain links. Arrows move the highlight and OK opens. There are no number key shortcuts. `detect.js` (put in every page) sends an XP3+ there: by the model X320 in the browser's name, by asking the browser for the model, or because it is a small Android phone without touch. `?full=1` keeps the full site and is remembered; the footer's Keypad version link clears that.
 
 ## The Install T9Tools button (get.html)
 `static/usb.js` talks to the phone over USB from Chrome or Edge. Its source is `usb/index.js`. To rebuild it: `cd usb`, `npm ci`, `npm run build`.

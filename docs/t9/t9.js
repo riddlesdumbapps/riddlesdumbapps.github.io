@@ -1,4 +1,4 @@
-/* Number keys open apps; arrows move the highlight. Works as plain links if this never runs. */
+/* Arrows move the highlight. Works as plain links if this never runs. */
 (function(){
 var L=window.T9LINKS||{},d=document;
 d.querySelectorAll('[data-link]').forEach(function(a){var u=L[a.dataset.link]||'';if(/^https:\/\//.test(u))a.href=u+(a.dataset.path||'');else{a.textContent=a.dataset.link==='forum'?a.textContent+' (opening soon)':'Coffee link coming soon';a.className='soon'}});
@@ -12,8 +12,6 @@ addEventListener('hashchange',enter);enter();
 d.addEventListener('focusin',function(e){var i=links().indexOf(e.target);if(i>=0)last[view().id]=i});
 addEventListener('keydown',function(e){
   if(e.ctrlKey||e.altKey||e.metaKey)return;
-  var a=/^[0-9*#]$/.test(e.key)&&d.querySelector('#home a[data-k="'+e.key+'"]');
-  if(a){e.preventDefault();location.hash=a.getAttribute('href');return}
   var n=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(!n)return;
   e.preventDefault();
   /* Go to the next link if it is on screen or nearly; otherwise scroll so nothing is skipped */

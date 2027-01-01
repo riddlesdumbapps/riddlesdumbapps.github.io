@@ -10,7 +10,7 @@ ul,ol{margin:10px 12px 14px;padding-left:24px}li{margin:8px 0}
 img{display:block;margin:12px auto;width:62vw;max-width:240px;height:auto;border:6px solid #1b1c1e;border-radius:8px}
 a{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 12px;color:inherit;text-decoration:none;font-weight:700;border-top:1px solid #dcd9d0;font-size:20px;outline:0}
 a:last-of-type{border-bottom:1px solid #dcd9d0}
-a i{flex:0 0 36px;height:38px;border-radius:9px;background:#16140f;color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center}
+a img{flex:none;width:40px;height:40px;margin:0;border:0;border-radius:10px}.go{background:#16140f;color:#fff}.go small{color:#dcd9d0}
 a span{line-height:1.15}a small{display:block;font-size:16px;font-weight:500;color:#57534a}
-a:hover,a:focus{background:#1b62be;color:#fff}a:hover small,a:focus small{color:#fff}a:hover i,a:focus i{background:#fff;color:#1b62be}
+a:hover,a:focus{background:#1b62be;color:#fff}a:hover small,a:focus small{color:#fff}
 .addr{font-size:23px;font-weight:800;overflow-wrap:anywhere;background:#ffc91f;margin:12px 0;padding:10px 12px}.soon{color:#57534a}
