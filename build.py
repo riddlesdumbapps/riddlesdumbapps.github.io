@@ -194,15 +194,26 @@ def t9():
     rows=''.join(f'<a href="#{a["id"]}" data-k="{a["key"]}"><i>{a["key"]}</i><span>{a["name"]}<small>{E(a["tag"])}</small></span></a>' for a in APPS)
     for a in APPS:
         L.append(f'<section class="v" id="{a["id"]}"><h1>{a["name"]}</h1><p class="l">{E(a["line"])}</p><img src="../img/t9-{a["id"]}.webp" width="{T9W}" height="{T9H}" alt="" loading="lazy"><ul>{"".join(f"<li>{E(x)}</li>" for x in a["short"])}</ul>{t9more(a)}<a href="#get">How to get it</a><a href="#home">All apps</a></section>')
-    L.append('''<section class="v" id="get"><h1>How to upgrade</h1><p class="l">You need a computer and a USB cable that carries data.</p>
+    L.append('''<section class="v" id="get"><h1>Get T9Tools</h1><p class="l">Right here on this phone. No computer and no cable.</p>
+<h2>1. Download</h2><p>It’s tiny, under 0.1 MB.</p><a href="../T9Tools.apk" id="apk" download>Download T9Tools</a>
+<h2>2. Open the file</h2><p>When the download ends, open it. If you lose it, look in Menu, Applications, Downloads for T9Tools.apk.</p>
+<h2>3. Allow it once</h2><ol><li>The phone says it can’t install unknown apps from here. Choose Settings.</li><li>Turn on Allow from this source.</li><li>Press Back, then choose Install.</li></ol><a href="#stuck">Can’t do this step?</a>
+<h2>4. Open T9Tools</h2><ol><li>Choose the apps you want and press Install. Use Wi-Fi if you can. Pigeon alone is 75 MB.</li><li>The first time, the phone asks you to allow T9Tools too. It’s the same switch.</li><li>Say yes when the phone asks about each app.</li></ol>
+<h2>5. Use Launchpad</h2><p>If you installed it, open Settings, Apps, Default apps, Home app, and choose Launchpad. Your old home screen stays there if you want it back.</p>
+<a href="#computer">Use a computer instead</a><a href="#home">All apps</a></section>
+<section class="v" id="stuck"><h1>If it won’t install</h1><h2>The switch won’t light up</h2><p>Press Down a few times, then OK. If it still won’t move, look for it in Settings, Apps, Special app access, Install unknown apps.</p>
+<h2>Nothing happens</h2><p>Open the file from Menu, Applications, Downloads. The phone may ask you to allow that app too.</p>
+<h2>Is it safe?</h2><p>The phone shows this warning for every app from a website. T9Tools is open source and only installs files signed by their makers. When you’re done, you can turn the browser’s switch off again.</p>
+<h2>Still stuck?</h2><p>If your workplace manages this phone, it may block new apps. Ask them first. You don’t need USB debugging for this way.</p><a href="#computer">Use a computer instead</a><a data-link="forum" data-path="/c/troubleshooting">Ask on the forum</a><a href="#get">Back to the steps</a></section>
+<section class="v" id="computer"><h1>With a computer</h1><p class="l">This way puts on every app at once. You need a USB cable that carries data.</p>
 <h2>Now, on this phone</h2><ol><li>Open Settings, then About phone.</li><li>Press OK on Build number seven times.</li><li>Go Back, open System, then Developer options.</li><li>Turn on USB debugging.</li></ol><a href="#nodev">No Developer options?</a>
-<h2>Then, on a computer</h2><p>Open this address:</p><p class="addr" id="addr">this same website</p><ol start="5"><li>Download the starter kit and run it.</li><li>Plug this phone in and press Allow.</li><li>Wait for ALL DONE.</li></ol><p>Your things stay on the phone, and your old home screen is one setting away.</p><a href="#home">All apps</a></section>
-<section class="v" id="nodev"><h1>No Developer options?</h1><p>On the home screen dial</p><p class="addr">*#*#0701#*#*</p><p>Choose Open diag property, then try again. Other owners say this works.</p><p>If your workplace manages this phone, ask them first.</p><a href="#get">Back to the steps</a></section>
+<h2>Then, on a computer</h2><p>Open this address:</p><p class="addr" id="addr">this same website</p><ol start="5"><li>Download the starter kit and run it.</li><li>Plug this phone in and press Allow.</li><li>Wait for ALL DONE.</li></ol><p>Your things stay on the phone, and your old home screen is one setting away.</p><a href="#get">Without a computer</a><a href="#home">All apps</a></section>
+<section class="v" id="nodev"><h1>No Developer options?</h1><p>On the home screen dial</p><p class="addr">*#*#0701#*#*</p><p>Choose Open diag property, then try again. Other owners say this works.</p><p>If your workplace manages this phone, ask them first.</p><a href="#computer">Back to the steps</a></section>
 <section class="v" id="forum"><h1>Forum</h1><p class="l">Get help, suggest ideas and chat with other XP3+ owners.</p><a data-link="forum" data-path="/c/troubleshooting">Troubleshooting</a><a data-link="forum" data-path="/c/suggestions">Suggestions</a><a data-link="forum" data-path="/c/general">General chat</a><p>Writing is easier on a computer. The forum is on this same website there.</p><a href="#home">All apps</a></section>
-<section class="v" id="privacy"><h1>Private by design</h1><p class="l">What you write down stays on this phone. No T9Tools account, no ads, no tracking.</p><ul><li>Launchpad, To-Do, Weigh-In, Pocketbook and the games can’t go online.</li><li>Sidekick sends your questions to the web.</li><li>Meal photos go to Google, only if you set that up.</li><li>Tapedeck looks up covers when you ask.</li><li>Pigeon uses Signal.</li></ul><a href="#home">All apps</a></section>
+<section class="v" id="privacy"><h1>Private by design</h1><p class="l">What you write down stays on this phone. No T9Tools account, no ads, no tracking.</p><ul><li>Launchpad, To-Do, Weigh-In, Pocketbook and the games can’t go online.</li><li>Sidekick sends your questions to the web.</li><li>Meal photos go to Google, only if you set that up.</li><li>Tapedeck looks up covers when you ask.</li><li>Pigeon uses Signal.</li><li>The T9Tools app checks GitHub for new versions. It sends nothing about you.</li></ul><a href="#home">All apps</a></section>
 <section class="v" id="coffee"><h1>Buy me a coffee</h1><p class="l">T9Tools is free, with no ads. A coffee helps pay for the next app.</p><a data-link="coffee">Open the coffee page</a><p>It’s easier to pay on a computer or tablet. The link is on this same website there.</p><a href="#home">All apps</a></section>''')
     L.append(whyphone.T9)
-    home=f'<section id="home"><h1>T9Tools</h1><p class="l">A new home screen and ten apps for this phone. Free, no ads, all buttons.</p><p class="hint">Press a number, or use the arrows and OK.</p><nav>{rows}<a class="go" href="#get" data-k="#"><i>#</i><span>How to upgrade</span></a></nav><a href="#forum">Forum</a><a href="#privacy">Privacy</a><a href="#why-xp3">Why this phone</a><a href="#coffee">Buy me a coffee</a><a href="../?full=1" id="full">Full website</a><p class="fine">By riddlesdumbapps. Not connected with Sonim Technologies.</p></section>'
+    home=f'<section id="home"><h1>T9Tools</h1><p class="l">A new home screen and ten apps for this phone. Free, no ads, all buttons.</p><p class="hint">Press a number, or use the arrows and OK.</p><nav>{rows}<a class="go" href="#get" data-k="#"><i>#</i><span>Get T9Tools<small>Install it right here</small></span></a></nav><a href="#forum">Forum</a><a href="#privacy">Privacy</a><a href="#why-xp3">Why this phone</a><a href="#coffee">Buy me a coffee</a><a href="../?full=1" id="full">Full website</a><p class="fine">By riddlesdumbapps. Not connected with Sonim Technologies.</p></section>'
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>T9Tools keypad version</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="../img/icon-launchpad.png"><link rel="stylesheet" href="t9.css"></head><body>{"".join(L)}{home}<script src="../static/config.js"></script><script src="t9.js"></script></body></html>'''
 
 def main():
@@ -225,7 +236,7 @@ def main():
     for f,_,_ in PAPERS:
         m=Image.open(f'papers/paper_{f}.webp').convert('RGB');m.save(f'docs/img/paper-{f}.webp',quality=80);m.resize((150,267),Image.LANCZOS).save(f'docs/img/paper-{f}-s.webp',quality=80)
     for f in os.listdir('films'): shutil.copy('films/'+f,'docs/img/'+f)
-    shutil.copytree('static','docs/static');
+    shutil.copytree('static','docs/static');shutil.copy('apk/T9Tools.apk','docs/T9Tools.apk')  # the T9Tools app: phones download it from this fixed address
     for f in ('t9.css','t9.js'): shutil.copy('t9/'+f,'docs/t9/'+f)
     open('docs/.nojekyll','w').close()
     open('docs/t9/index.html','w').write(t9())
@@ -236,7 +247,8 @@ def main():
         open(f'docs/{k}.html','w').write(link(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>{detect}</script><title>{E(t)}</title><meta name="description" content="{E(d)}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffc91f"><link rel="icon" href="img/icon-launchpad.png"><link rel="preload" href="static/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="static/site.css"></head><body>{nav}<main id="main">{b}</main>{FOOT}<script src="static/config.js"></script><script src="static/site.js"></script></body></html>'))
     # Private preview: every page inside one document, so it can be shown as an artifact
     shutil.copytree('docs','preview')
-    f='preview/t9/index.html';x=open(f).read();open(f,'w').write(x.replace('../?full=1','../index.html?full=1'))
+    f='preview/t9/index.html';x=open(f).read();open(f,'w').write(x.replace('../?full=1','../index.html?full=1').replace('"../T9Tools.apk"','"https://riddlesdumbapps.github.io/T9Tools.apk"'))
+    os.remove('preview/T9Tools.apk')
     for k in pages: os.remove(f'preview/{k}.html')
     hl=lambda s:re.sub(r'\{p:([a-z0-9-]+)\}',lambda m:'#home' if m[1]=='index' else '#'+m[1],s)
     views=''.join(f'<div class="view" data-view="{"home" if k=="index" else k}"{"" if k=="index" else " hidden"}>{b}</div>' for k,(t,d,b) in pages.items())
